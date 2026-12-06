@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mes étudiants')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Mes étudiants</h1>
+            <p class="subtitle" th:text="${#lists.size(students)} + ' étudiant(s) encadré(s)'">0 étudiant(s)</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <p th:if="${#lists.isEmpty(students)}" class="empty">Aucun étudiant ne vous est encore affecté.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(students)}">
+            <table>
+                <thead>
+                <tr><th>Étudiant</th><th>Stage</th><th>Statut</th><th>Étapes validées</th><th>Avancement déclaré</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${students}">
+                    <td>
+                        <strong th:text="${s.fullName}">Nom</strong>
+                        <div class="muted" th:text="${s.studentNumber + (s.program != null ? ' · ' + s.program : '')}">M001</div>
+                    </td>
+                    <th:block th:if="${s.hasInternship()}">
+                        <td>
+                            <div th:text="${s.internship.title}">Sujet</div>
+                            <div class="muted" th:text="${s.internship.company.name}">Entreprise</div>
+                        </td>
+                        <td><span th:replace="~{fragments/layout :: badge(${s.internship.status})}"></span></td>
+                        <td><div th:replace="~{fragments/layout :: progress(${s.internship.validatedProgress}, 'validated')}"></div></td>
+                        <td><div th:replace="~{fragments/layout :: progress(${s.internship.latestDeclaredProgress}, 'declared')}"></div></td>
+                        <td class="actions">
+                            <a class="btn btn-sm" th:href="@{/teacher/internships/{id}(id=${s.internship.id})}">Suivre</a>
+                        </td>
+                    </th:block>
+                    <td th:unless="${s.hasInternship()}" colspan="5" class="muted">Pas encore de stage enregistré.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
