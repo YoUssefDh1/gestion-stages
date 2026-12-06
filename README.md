@@ -43,8 +43,13 @@ Puis ouvrir <http://localhost:8080>.
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
 | Administrateur | `admin@iit.tn` | `admin123` |
-| Enseignant | voir les données de démonstration | `changeme` |
-| Étudiant | voir les données de démonstration | `changeme` |
+| Enseignant | `sami.benali@iit.tn` | `changeme` |
+| Enseignant | `leila.karray@iit.tn` | `changeme` |
+| Étudiant | `amira.trabelsi@iit.tn` | `changeme` |
+| Étudiant | `youssef.dhahri@iit.tn` | `changeme` |
+| Étudiant | `ines.bouazizi@iit.tn` | `changeme` |
+| Étudiant | `omar.jaziri@iit.tn` | `changeme` |
+| Étudiant | `nour.bensalah@iit.tn` | `changeme` |
 
 Les comptes créés par l'administrateur utilisent l'email comme identifiant et le mot de passe
 initial `changeme` (variable `APP_DEFAULT_PASSWORD`).

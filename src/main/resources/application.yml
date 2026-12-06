@@ -1,9 +1,13 @@
 spring:
   application:
     name: gestion-stages
+  profiles:
+    default: dev
   thymeleaf:
     cache: false
-  # Datasource / JPA profiles (dev = H2, docker = PostgreSQL) are configured by the persistence team member.
+  jpa:
+    # Thymeleaf views navigate lazy associations (internship.milestones, etc.) during rendering.
+    open-in-view: true
 
 server:
   port: 8080
@@ -19,5 +23,6 @@ management:
 
 app:
   security:
+    admin-password: ${APP_ADMIN_PASSWORD:admin123}
     # Initial password given to accounts created by the admin (students / teachers).
     default-password: ${APP_DEFAULT_PASSWORD:changeme}
