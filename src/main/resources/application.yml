@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: gestion-stages
+  thymeleaf:
+    cache: false
+  # Datasource / JPA profiles (dev = H2, docker = PostgreSQL) are configured by the persistence team member.
+
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  security:
+    # Initial password given to accounts created by the admin (students / teachers).
+    default-password: ${APP_DEFAULT_PASSWORD:changeme}
