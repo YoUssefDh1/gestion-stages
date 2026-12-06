@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mon stage')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Mon stage</h1>
+            <p class="subtitle">Informations, étapes et retours de votre encadrant</p>
+        </div>
+        <div class="form-actions" style="margin:0" th:if="${internship != null}">
+            <a class="btn" th:href="@{/student/progress}">Déclarer mon avancement</a>
+            <a class="btn btn-secondary" th:href="@{/student/deliverables}">Déposer un livrable</a>
+        </div>
+    </div>
+
+    <div class="card" th:if="${internship == null}">
+        <p class="empty">Aucun stage ne vous est encore affecté. Contactez l'administration pédagogique.</p>
+    </div>
+
+    <th:block th:if="${internship != null}">
+        <section th:replace="~{fragments/followup :: summary(${internship})}"></section>
+        <div class="grid grid-2">
+            <section th:replace="~{fragments/followup :: observations(${internship})}"></section>
+            <section th:replace="~{fragments/followup :: meetings(${internship})}"></section>
+        </div>
+        <section th:replace="~{fragments/followup :: milestones(${internship})}"></section>
+    </th:block>
+</main>
+</body>
+</html>

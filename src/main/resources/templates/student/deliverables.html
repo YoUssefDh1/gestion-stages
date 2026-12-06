@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Livrables')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Mes livrables</h1>
+            <p class="subtitle">Rapport, dépôt Git, maquettes… partagez un lien accessible à votre encadrant.</p>
+        </div>
+    </div>
+
+    <form class="card" method="post" th:object="${deliverableForm}" th:action="@{/student/deliverables}">
+        <h2>Déposer un livrable</h2>
+        <div class="form-grid">
+            <div class="field" th:classappend="${#fields.hasErrors('title')} ? 'has-error'">
+                <label for="title">Titre</label>
+                <input type="text" th:field="*{title}" required placeholder="ex. Rapport intermédiaire">
+                <span class="field-error" th:errors="*{title}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('url')} ? 'has-error'">
+                <label for="url">Lien</label>
+                <input type="url" th:field="*{url}" required placeholder="https://…">
+                <span class="field-error" th:errors="*{url}"></span>
+            </div>
+            <div class="field full" th:classappend="${#fields.hasErrors('description')} ? 'has-error'">
+                <label for="description">Description</label>
+                <textarea th:field="*{description}" rows="2"></textarea>
+                <span class="field-error" th:errors="*{description}"></span>
+            </div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn">Déposer</button></div>
+    </form>
+
+    <section class="card">
+        <h2>Livrables déposés</h2>
+        <p th:if="${#lists.isEmpty(internship.deliverables)}" class="empty">Aucun livrable déposé.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(internship.deliverables)}">
+            <table>
+                <thead><tr><th>Livrable</th><th>Lien</th><th>Déposé le</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="d : ${internship.deliverables}">
+                    <td>
+                        <strong th:text="${d.title}">Titre</strong>
+                        <div class="muted" th:if="${d.description}" th:text="${d.description}"></div>
+                    </td>
+                    <td><a th:href="${d.url}" th:text="${d.url}" target="_blank" rel="noopener noreferrer">lien</a></td>
+                    <td th:text="${#temporals.format(d.submittedAt, 'dd/MM/yyyy HH:mm')}">date</td>
+                    <td class="actions">
+                        <form method="post" th:action="@{/student/deliverables/{id}/delete(id=${d.id})}"
+                              onsubmit="return confirm('Retirer ce livrable ?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Retirer</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
