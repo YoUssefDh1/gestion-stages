@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: stages
+      POSTGRES_USER: ${POSTGRES_USER:-stages}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stages}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stages} -d stages"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/stages
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-stages}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-stages}
+      APP_DEFAULT_PASSWORD: ${APP_DEFAULT_PASSWORD:-changeme}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-admin123}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
