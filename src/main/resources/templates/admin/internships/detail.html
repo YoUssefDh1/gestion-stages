@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Détail du stage')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <a th:href="@{/admin/internships}">← Tous les stages</a>
+            <h1>Suivi du stage</h1>
+        </div>
+        <div class="form-actions" style="margin:0">
+            <a class="btn btn-secondary" th:href="@{/admin/internships/{id}/edit(id=${internship.id})}">Modifier</a>
+            <form th:action="@{/admin/internships/{id}/delete(id=${internship.id})}" method="post"
+                  onsubmit="return confirm('Supprimer ce stage et tout son suivi ?');">
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
+        </div>
+    </div>
+
+    <section th:replace="~{fragments/followup :: summary(${internship})}"></section>
+    <div class="grid grid-2">
+        <section th:replace="~{fragments/followup :: milestones(${internship})}"></section>
+        <section th:replace="~{fragments/followup :: meetings(${internship})}"></section>
+    </div>
+    <div class="grid grid-2">
+        <section th:replace="~{fragments/followup :: observations(${internship})}"></section>
+        <section th:replace="~{fragments/followup :: progressReports(${internship})}"></section>
+    </div>
+    <section th:replace="~{fragments/followup :: deliverables(${internship})}"></section>
+</main>
+</body>
+</html>

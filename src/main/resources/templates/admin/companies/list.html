@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entreprises')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Entreprises d'accueil</h1>
+            <p class="subtitle" th:text="${#lists.size(companies)} + ' entreprise(s)'">0 entreprise(s)</p>
+        </div>
+        <a class="btn" th:href="@{/admin/companies/new}">Ajouter une entreprise</a>
+    </div>
+
+    <div class="card">
+        <p th:if="${#lists.isEmpty(companies)}" class="empty">Aucune entreprise enregistrée.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(companies)}">
+            <table>
+                <thead><tr><th>Entreprise</th><th>Secteur</th><th>Ville</th><th>Contact</th><th>Stages</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${companies}">
+                    <td>
+                        <strong th:text="${c.name}">Nom</strong>
+                        <div class="muted" th:if="${c.address}" th:text="${c.address}"></div>
+                    </td>
+                    <td th:text="${c.sector} ?: '—'">Secteur</td>
+                    <td th:text="${c.city} ?: '—'">Ville</td>
+                    <td>
+                        <div th:text="${c.contactName} ?: '—'">Contact</div>
+                        <div class="muted" th:if="${c.contactEmail}" th:text="${c.contactEmail}"></div>
+                        <div class="muted" th:if="${c.contactPhone}" th:text="${c.contactPhone}"></div>
+                    </td>
+                    <td th:text="${#lists.size(c.internships)}">0</td>
+                    <td class="actions">
+                        <a class="btn btn-secondary btn-sm" th:href="@{/admin/companies/{id}/edit(id=${c.id})}">Modifier</a>
+                        <form th:action="@{/admin/companies/{id}/delete(id=${c.id})}" method="post"
+                              onsubmit="return confirm('Supprimer cette entreprise ?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

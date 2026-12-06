@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Stages')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Stages</h1>
+            <p class="subtitle" th:text="${#lists.size(internships)} + ' stage(s)'">0 stage(s)</p>
+        </div>
+        <a class="btn" th:href="@{/admin/internships/new}">Nouveau stage</a>
+    </div>
+
+    <div class="card">
+        <p th:if="${#lists.isEmpty(internships)}" class="empty">Aucun stage enregistré.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(internships)}">
+            <table>
+                <thead>
+                <tr><th>Étudiant</th><th>Sujet</th><th>Entreprise</th><th>Encadrant</th><th>Période</th><th>Statut</th><th>Étapes validées</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="i : ${internships}">
+                    <td th:text="${i.student.fullName}">Étudiant</td>
+                    <td><a th:href="@{/admin/internships/{id}(id=${i.id})}" th:text="${i.title}">Sujet</a></td>
+                    <td th:text="${i.company.name}">Entreprise</td>
+                    <td th:text="${i.supervisor != null} ? ${i.supervisor.fullName} : '—'">Encadrant</td>
+                    <td class="muted"
+                        th:text="${#temporals.format(i.startDate, 'dd/MM/yy')} + ' → ' + ${#temporals.format(i.endDate, 'dd/MM/yy')}">dates</td>
+                    <td><span th:replace="~{fragments/layout :: badge(${i.status})}"></span></td>
+                    <td><div th:replace="~{fragments/layout :: progress(${i.validatedProgress}, 'validated')}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

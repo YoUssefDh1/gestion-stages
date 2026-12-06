@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Affecter un encadrant')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Affecter un encadrant</h1>
+            <p class="subtitle" th:text="${student.fullName} + ' — ' + ${student.studentNumber}">Étudiant</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <p th:if="${#lists.isEmpty(teachers)}" class="empty">
+            Aucun enseignant enregistré. <a th:href="@{/admin/teachers/new}">Ajouter un enseignant</a>
+        </p>
+
+        <form th:unless="${#lists.isEmpty(teachers)}" method="post" th:object="${assignForm}"
+              th:action="@{/admin/students/{id}/supervisor(id=${student.id})}">
+            <div class="field" th:classappend="${#fields.hasErrors('teacherId')} ? 'has-error'">
+                <label for="teacherId">Enseignant encadrant</label>
+                <select th:field="*{teacherId}">
+                    <option value="">— Choisir —</option>
+                    <option th:each="t : ${teachers}" th:value="${t.id}"
+                            th:text="${t.fullName + (t.department != null ? ' — ' + t.department : '') + ' (' + t.students.size() + ' étudiant(s))'}">
+                        Enseignant
+                    </option>
+                </select>
+                <span class="field-error" th:errors="*{teacherId}"></span>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn">Affecter</button>
+                <a class="btn btn-secondary" th:href="@{/admin/students}">Annuler</a>
+            </div>
+        </form>
+
+        <form th:if="${student.hasSupervisor()}" method="post" style="margin-top:1rem"
+              th:action="@{/admin/students/{id}/supervisor/remove(id=${student.id})}">
+            <p class="muted">
+                Encadrant actuel : <strong th:text="${student.supervisor.fullName}">Nom</strong>
+                <button type="submit" class="btn btn-danger btn-sm">Retirer l'affectation</button>
+            </p>
+        </form>
+    </div>
+</main>
+</body>
+</html>

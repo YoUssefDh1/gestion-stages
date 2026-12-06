@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${companyId == null} ? 'Nouvelle entreprise' : 'Modifier une entreprise')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div class="page-header">
+        <h1 th:text="${companyId == null} ? 'Nouvelle entreprise' : 'Modifier une entreprise'">Entreprise</h1>
+    </div>
+
+    <form class="card" method="post" th:object="${companyForm}"
+          th:action="${companyId == null} ? @{/admin/companies} : @{/admin/companies/{id}(id=${companyId})}">
+        <div th:replace="~{fragments/layout :: globalErrors}"></div>
+
+        <div class="form-grid">
+            <div class="field" th:classappend="${#fields.hasErrors('name')} ? 'has-error'">
+                <label for="name">Raison sociale</label>
+                <input type="text" th:field="*{name}" required>
+                <span class="field-error" th:errors="*{name}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('sector')} ? 'has-error'">
+                <label for="sector">Secteur d'activité</label>
+                <input type="text" th:field="*{sector}">
+                <span class="field-error" th:errors="*{sector}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('address')} ? 'has-error'">
+                <label for="address">Adresse</label>
+                <input type="text" th:field="*{address}">
+                <span class="field-error" th:errors="*{address}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('city')} ? 'has-error'">
+                <label for="city">Ville</label>
+                <input type="text" th:field="*{city}">
+                <span class="field-error" th:errors="*{city}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('contactName')} ? 'has-error'">
+                <label for="contactName">Personne à contacter</label>
+                <input type="text" th:field="*{contactName}">
+                <span class="field-error" th:errors="*{contactName}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('contactEmail')} ? 'has-error'">
+                <label for="contactEmail">Email du contact</label>
+                <input type="email" th:field="*{contactEmail}">
+                <span class="field-error" th:errors="*{contactEmail}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('contactPhone')} ? 'has-error'">
+                <label for="contactPhone">Téléphone du contact</label>
+                <input type="text" th:field="*{contactPhone}">
+                <span class="field-error" th:errors="*{contactPhone}"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{/admin/companies}">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

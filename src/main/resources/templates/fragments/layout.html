@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Gestion des stages'">Gestion des stages</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header th:fragment="navbar" class="navbar">
+    <a class="brand" th:href="@{/}">Gestion des stages</a>
+
+    <nav sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin}" th:classappend="${currentPath == '/admin'} ? 'active'">Tableau de bord</a>
+        <a th:href="@{/admin/students}"
+           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/students')} ? 'active'">Étudiants</a>
+        <a th:href="@{/admin/teachers}"
+           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/teachers')} ? 'active'">Enseignants</a>
+        <a th:href="@{/admin/companies}"
+           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/companies')} ? 'active'">Entreprises</a>
+        <a th:href="@{/admin/internships}"
+           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/internships')} ? 'active'">Stages</a>
+    </nav>
+    <nav sec:authorize="hasRole('TEACHER')">
+        <a th:href="@{/teacher}"
+           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/teacher')} ? 'active'">Mes étudiants</a>
+    </nav>
+    <nav sec:authorize="hasRole('STUDENT')">
+        <a th:href="@{/student}" th:classappend="${currentPath == '/student'} ? 'active'">Mon stage</a>
+        <a th:href="@{/student/progress}" th:classappend="${currentPath == '/student/progress'} ? 'active'">Avancement</a>
+        <a th:href="@{/student/deliverables}" th:classappend="${currentPath == '/student/deliverables'} ? 'active'">Livrables</a>
+    </nav>
+    <nav sec:authorize="!isAuthenticated()"></nav>
+
+    <div class="user" sec:authorize="isAuthenticated()">
+        <a th:href="@{/app/}" title="Version client (CSR) de l'application">Version CSR</a>
+        <span sec:authentication="principal.displayName">Utilisateur</span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Déconnexion</button>
+        </form>
+    </div>
+</header>
+
+<div th:fragment="flash">
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}" role="status"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></div>
+</div>
+
+<!-- Global (non-field) errors of the enclosing th:object form, e.g. business rules refused by the service layer -->
+<div th:fragment="globalErrors" th:if="${#fields.hasGlobalErrors()}" class="alert alert-error" role="alert">
+    <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+</div>
+
+<span th:fragment="badge(status)" class="badge"
+      th:classappend="'badge-' + ${#strings.toLowerCase(status.name())}"
+      th:text="${status.label}">Statut</span>
+
+<div th:fragment="progress(value, kind)" class="progress" th:title="${kind == 'declared'} ? 'Avancement déclaré' : 'Étapes validées'">
+    <div class="track" th:classappend="${kind}"><span th:style="'width:' + ${value} + '%'"></span></div>
+    <span class="pct" th:text="${value} + '%'">0%</span>
+</div>
+
+</body>
+</html>

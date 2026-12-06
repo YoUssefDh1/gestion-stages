@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${studentId == null} ? 'Nouvel étudiant' : 'Modifier un étudiant')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div class="page-header">
+        <h1 th:text="${studentId == null} ? 'Nouvel étudiant' : 'Modifier un étudiant'">Étudiant</h1>
+    </div>
+
+    <form class="card" method="post" th:object="${studentForm}"
+          th:action="${studentId == null} ? @{/admin/students} : @{/admin/students/{id}(id=${studentId})}">
+        <div th:replace="~{fragments/layout :: globalErrors}"></div>
+
+        <div class="form-grid">
+            <div class="field" th:classappend="${#fields.hasErrors('firstName')} ? 'has-error'">
+                <label for="firstName">Prénom</label>
+                <input type="text" th:field="*{firstName}" required>
+                <span class="field-error" th:errors="*{firstName}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('lastName')} ? 'has-error'">
+                <label for="lastName">Nom</label>
+                <input type="text" th:field="*{lastName}" required>
+                <span class="field-error" th:errors="*{lastName}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('email')} ? 'has-error'">
+                <label for="email">Email <span class="hint">— sert d'identifiant de connexion</span></label>
+                <input type="email" th:field="*{email}" required>
+                <span class="field-error" th:errors="*{email}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('studentNumber')} ? 'has-error'">
+                <label for="studentNumber">Matricule</label>
+                <input type="text" th:field="*{studentNumber}" required>
+                <span class="field-error" th:errors="*{studentNumber}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('program')} ? 'has-error'">
+                <label for="program">Filière / niveau</label>
+                <input type="text" th:field="*{program}" placeholder="ex. GL3">
+                <span class="field-error" th:errors="*{program}"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{/admin/students}">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
