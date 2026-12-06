@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<!-- Read-only follow-up blocks, shared by the admin, teacher and student pages. -->
+<body>
+
+<section th:fragment="summary(internship)" class="card">
+    <div class="card-header">
+        <h2 th:text="${internship.title}">Sujet du stage</h2>
+        <span th:replace="~{fragments/layout :: badge(${internship.status})}"></span>
+    </div>
+    <div class="grid grid-2">
+        <dl class="details">
+            <dt>Étudiant</dt>
+            <dd>
+                <span th:text="${internship.student.fullName}">Nom</span>
+                <span class="muted" th:text="'(' + ${internship.student.studentNumber} + ')'"></span>
+            </dd>
+            <dt>Entreprise</dt>
+            <dd>
+                <span th:text="${internship.company.name}">Entreprise</span>
+                <span class="muted" th:if="${internship.company.city}" th:text="'— ' + ${internship.company.city}"></span>
+            </dd>
+            <dt>Encadrant</dt>
+            <dd th:text="${internship.supervisor != null} ? ${internship.supervisor.fullName} : 'Non affecté'">Encadrant</dd>
+            <dt>Période</dt>
+            <dd th:text="${#temporals.format(internship.startDate, 'dd/MM/yyyy')} + ' → ' + ${#temporals.format(internship.endDate, 'dd/MM/yyyy')}">dates</dd>
+        </dl>
+        <dl class="details">
+            <dt>Étapes validées</dt>
+            <dd><div th:replace="~{fragments/layout :: progress(${internship.validatedProgress}, 'validated')}"></div></dd>
+            <dt>Avancement déclaré</dt>
+            <dd><div th:replace="~{fragments/layout :: progress(${internship.latestDeclaredProgress}, 'declared')}"></div></dd>
+            <dt>Contact entreprise</dt>
+            <dd>
+                <span th:text="${internship.company.contactName} ?: '—'">Contact</span>
+                <a th:if="${internship.company.contactEmail}" th:href="'mailto:' + ${internship.company.contactEmail}"
+                   th:text="${internship.company.contactEmail}"></a>
+            </dd>
+        </dl>
+    </div>
+    <p th:if="${internship.description}" class="muted" style="margin-top:1rem" th:text="${internship.description}"></p>
+</section>
+
+<section th:fragment="milestones(internship)" class="card">
+    <h2>Étapes de progression</h2>
+    <p th:if="${#lists.isEmpty(internship.milestones)}" class="empty">Aucune étape définie pour le moment.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(internship.milestones)}">
+        <table>
+            <thead><tr><th>Étape</th><th>Échéance</th><th>Statut</th><th>Commentaire de l'encadrant</th></tr></thead>
+            <tbody>
+            <tr th:each="m : ${internship.milestones}">
+                <td>
+                    <strong th:text="${m.title}">Étape</strong>
+                    <div class="muted" th:if="${m.description}" th:text="${m.description}"></div>
+                </td>
+                <td th:text="${m.dueDate != null} ? ${#temporals.format(m.dueDate, 'dd/MM/yyyy')} : '—'">date</td>
+                <td><span th:replace="~{fragments/layout :: badge(${m.status})}"></span></td>
+                <td th:text="${m.feedback} ?: '—'">—</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section th:fragment="meetings(internship)" class="card">
+    <h2>Réunions de suivi</h2>
+    <p th:if="${#lists.isEmpty(internship.meetings)}" class="empty">Aucune réunion planifiée.</p>
+    <ul class="timeline" th:unless="${#lists.isEmpty(internship.meetings)}">
+        <li th:each="mt : ${internship.meetings}">
+            <div class="meta">
+                <span th:replace="~{fragments/layout :: badge(${mt.status})}"></span>
+                <span th:text="${#temporals.format(mt.scheduledAt, 'dd/MM/yyyy HH:mm')}">date</span>
+                <span th:if="${mt.location}" th:text="'· ' + ${mt.location}"></span>
+            </div>
+            <div class="body" th:if="${mt.agenda}"><strong>Ordre du jour :</strong> <span th:text="${mt.agenda}"></span></div>
+            <div class="body" th:if="${mt.summary}"><strong>Compte rendu :</strong> <span th:text="${mt.summary}"></span></div>
+        </li>
+    </ul>
+</section>
+
+<section th:fragment="observations(internship)" class="card">
+    <h2>Observations et recommandations</h2>
+    <p th:if="${#lists.isEmpty(internship.observations)}" class="empty">Aucune observation pour le moment.</p>
+    <ul class="timeline" th:unless="${#lists.isEmpty(internship.observations)}">
+        <li th:each="o : ${internship.observations}">
+            <div class="meta">
+                <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(o.type.name())}" th:text="${o.type.label}">Type</span>
+                <span th:text="${#temporals.format(o.createdAt, 'dd/MM/yyyy HH:mm')}">date</span>
+            </div>
+            <div class="body" th:text="${o.content}">contenu</div>
+        </li>
+    </ul>
+</section>
+
+<section th:fragment="progressReports(internship)" class="card">
+    <h2>Déclarations d'avancement</h2>
+    <p th:if="${#lists.isEmpty(internship.progressReports)}" class="empty">Aucune déclaration pour le moment.</p>
+    <ul class="timeline" th:unless="${#lists.isEmpty(internship.progressReports)}">
+        <li th:each="r : ${internship.progressReports}">
+            <div class="meta">
+                <strong th:text="${r.declaredProgress} + '%'">0%</strong>
+                <span th:text="${#temporals.format(r.createdAt, 'dd/MM/yyyy HH:mm')}">date</span>
+            </div>
+            <div class="body" th:text="${r.content}">contenu</div>
+        </li>
+    </ul>
+</section>
+
+<section th:fragment="deliverables(internship)" class="card">
+    <h2>Livrables</h2>
+    <p th:if="${#lists.isEmpty(internship.deliverables)}" class="empty">Aucun livrable déposé.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(internship.deliverables)}">
+        <table>
+            <thead><tr><th>Livrable</th><th>Lien</th><th>Déposé le</th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${internship.deliverables}">
+                <td>
+                    <strong th:text="${d.title}">Titre</strong>
+                    <div class="muted" th:if="${d.description}" th:text="${d.description}"></div>
+                </td>
+                <td><a th:href="${d.url}" th:text="${d.url}" target="_blank" rel="noopener noreferrer">lien</a></td>
+                <td th:text="${#temporals.format(d.submittedAt, 'dd/MM/yyyy')}">date</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</body>
+</html>
