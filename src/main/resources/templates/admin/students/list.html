@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Étudiants')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Étudiants</h1>
+            <p class="subtitle" th:text="${#lists.size(students)} + ' étudiant(s)'">0 étudiant(s)</p>
+        </div>
+        <a class="btn" th:href="@{/admin/students/new}">Ajouter un étudiant</a>
+    </div>
+
+    <div class="card">
+        <p th:if="${#lists.isEmpty(students)}" class="empty">Aucun étudiant enregistré.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(students)}">
+            <table>
+                <thead>
+                <tr><th>Matricule</th><th>Nom</th><th>Filière</th><th>Encadrant</th><th>Stage</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${students}">
+                    <td th:text="${s.studentNumber}">M001</td>
+                    <td>
+                        <strong th:text="${s.fullName}">Nom</strong>
+                        <div class="muted" th:text="${s.email}">email</div>
+                    </td>
+                    <td th:text="${s.program} ?: '—'">GL3</td>
+                    <td>
+                        <span th:if="${s.hasSupervisor()}" th:text="${s.supervisor.fullName}">Encadrant</span>
+                        <span th:unless="${s.hasSupervisor()}" class="badge badge-pending">Non affecté</span>
+                    </td>
+                    <td>
+                        <a th:if="${s.hasInternship()}" th:href="@{/admin/internships/{id}(id=${s.internship.id})}"
+                           th:text="${s.internship.company.name}">Entreprise</a>
+                        <span th:unless="${s.hasInternship()}" class="muted">—</span>
+                    </td>
+                    <td class="actions">
+                        <a class="btn btn-secondary btn-sm" th:href="@{/admin/students/{id}/supervisor(id=${s.id})}">Encadrant</a>
+                        <a class="btn btn-secondary btn-sm" th:href="@{/admin/students/{id}/edit(id=${s.id})}">Modifier</a>
+                        <form th:action="@{/admin/students/{id}/delete(id=${s.id})}" method="post"
+                              onsubmit="return confirm('Supprimer cet étudiant, son stage et son compte ?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

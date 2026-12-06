@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tableau de bord')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Tableau de bord</h1>
+            <p class="subtitle">Vue d'ensemble des stages de l'établissement</p>
+        </div>
+        <a class="btn" th:href="@{/admin/internships/new}">Nouveau stage</a>
+    </div>
+
+    <div class="grid grid-4">
+        <div class="card stat"><div class="value" th:text="${stats.totalInternships}">0</div><div class="label">Stages</div></div>
+        <div class="card stat"><div class="value" th:text="${stats.totalStudents}">0</div><div class="label">Étudiants</div></div>
+        <div class="card stat"><div class="value" th:text="${stats.totalTeachers}">0</div><div class="label">Enseignants</div></div>
+        <div class="card stat"><div class="value" th:text="${stats.totalCompanies}">0</div><div class="label">Entreprises</div></div>
+    </div>
+
+    <div class="grid grid-3">
+        <div class="card stat" th:classappend="${stats.studentsWithoutSupervisor > 0} ? 'alert'">
+            <div class="value" th:text="${stats.studentsWithoutSupervisor}">0</div>
+            <div class="label">Étudiants sans encadrant</div>
+            <a th:href="@{/admin/students}" th:if="${stats.studentsWithoutSupervisor > 0}">Affecter un encadrant</a>
+        </div>
+        <div class="card stat" th:classappend="${stats.studentsWithoutInternship > 0} ? 'alert'">
+            <div class="value" th:text="${stats.studentsWithoutInternship}">0</div>
+            <div class="label">Étudiants sans stage</div>
+        </div>
+        <div class="card stat">
+            <div class="value" th:text="${#numbers.formatDecimal(stats.averageValidatedProgress, 1, 0)} + '%'">0%</div>
+            <div class="label">Progression moyenne (étapes validées)</div>
+        </div>
+    </div>
+
+    <div class="grid grid-2">
+        <section class="card">
+            <h2>Stages par statut</h2>
+            <div class="bar-row" th:each="status : ${statuses}"
+                 th:with="count=${stats.internshipsByStatus.get(status) ?: 0}">
+                <span th:replace="~{fragments/layout :: badge(${status})}"></span>
+                <div class="bar"><span th:style="'width:' + ${stats.totalInternships > 0 ? count * 100 / stats.totalInternships : 0} + '%'"></span></div>
+                <span class="count" th:text="${count}">0</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Stages par entreprise</h2>
+            <p th:if="${#maps.isEmpty(stats.internshipsByCompany)}" class="empty">Aucun stage enregistré.</p>
+            <div class="bar-row" th:each="entry : ${stats.internshipsByCompany}">
+                <span th:text="${entry.key}">Entreprise</span>
+                <div class="bar"><span th:style="'width:' + ${stats.totalInternships > 0 ? entry.value * 100 / stats.totalInternships : 0} + '%'"></span></div>
+                <span class="count" th:text="${entry.value}">0</span>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

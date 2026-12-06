@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${teacherId == null} ? 'Nouvel enseignant' : 'Modifier un enseignant')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div class="page-header">
+        <h1 th:text="${teacherId == null} ? 'Nouvel enseignant' : 'Modifier un enseignant'">Enseignant</h1>
+    </div>
+
+    <form class="card" method="post" th:object="${teacherForm}"
+          th:action="${teacherId == null} ? @{/admin/teachers} : @{/admin/teachers/{id}(id=${teacherId})}">
+        <div th:replace="~{fragments/layout :: globalErrors}"></div>
+
+        <div class="form-grid">
+            <div class="field" th:classappend="${#fields.hasErrors('firstName')} ? 'has-error'">
+                <label for="firstName">Prénom</label>
+                <input type="text" th:field="*{firstName}" required>
+                <span class="field-error" th:errors="*{firstName}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('lastName')} ? 'has-error'">
+                <label for="lastName">Nom</label>
+                <input type="text" th:field="*{lastName}" required>
+                <span class="field-error" th:errors="*{lastName}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('email')} ? 'has-error'">
+                <label for="email">Email <span class="hint">— sert d'identifiant de connexion</span></label>
+                <input type="email" th:field="*{email}" required>
+                <span class="field-error" th:errors="*{email}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('department')} ? 'has-error'">
+                <label for="department">Département</label>
+                <input type="text" th:field="*{department}">
+                <span class="field-error" th:errors="*{department}"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{/admin/teachers}">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

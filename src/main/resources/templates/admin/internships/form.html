@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${internshipId == null} ? 'Nouveau stage' : 'Modifier le stage')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div class="page-header">
+        <h1 th:text="${internshipId == null} ? 'Nouveau stage' : 'Modifier le stage'">Stage</h1>
+    </div>
+
+    <div class="alert alert-info" th:if="${internshipId == null and #lists.isEmpty(students)}">
+        Tous les étudiants ont déjà un stage. <a th:href="@{/admin/students/new}">Ajouter un étudiant</a>
+    </div>
+    <div class="alert alert-info" th:if="${#lists.isEmpty(companies)}">
+        Aucune entreprise enregistrée. <a th:href="@{/admin/companies/new}">Ajouter une entreprise</a>
+    </div>
+
+    <form class="card" method="post" th:object="${internshipForm}"
+          th:action="${internshipId == null} ? @{/admin/internships} : @{/admin/internships/{id}(id=${internshipId})}">
+        <div th:replace="~{fragments/layout :: globalErrors}"></div>
+
+        <div class="form-grid">
+            <div class="field" th:if="${internshipId == null}" th:classappend="${#fields.hasErrors('studentId')} ? 'has-error'">
+                <label for="studentId">Étudiant</label>
+                <select th:field="*{studentId}">
+                    <option value="">— Choisir —</option>
+                    <option th:each="s : ${students}" th:value="${s.id}"
+                            th:text="${s.fullName} + ' (' + ${s.studentNumber} + ')'">Étudiant</option>
+                </select>
+                <span class="field-error" th:errors="*{studentId}"></span>
+            </div>
+            <div class="field" th:unless="${internshipId == null}">
+                <label>Étudiant</label>
+                <input type="text" th:value="${internship.student.fullName}" disabled>
+            </div>
+
+            <div class="field" th:classappend="${#fields.hasErrors('companyId')} ? 'has-error'">
+                <label for="companyId">Entreprise d'accueil</label>
+                <select th:field="*{companyId}">
+                    <option value="">— Choisir —</option>
+                    <option th:each="c : ${companies}" th:value="${c.id}" th:text="${c.name}">Entreprise</option>
+                </select>
+                <span class="field-error" th:errors="*{companyId}"></span>
+            </div>
+
+            <div class="field full" th:classappend="${#fields.hasErrors('title')} ? 'has-error'">
+                <label for="title">Sujet</label>
+                <input type="text" th:field="*{title}" required>
+                <span class="field-error" th:errors="*{title}"></span>
+            </div>
+            <div class="field full" th:classappend="${#fields.hasErrors('description')} ? 'has-error'">
+                <label for="description">Description</label>
+                <textarea th:field="*{description}" rows="4"></textarea>
+                <span class="field-error" th:errors="*{description}"></span>
+            </div>
+
+            <div class="field" th:classappend="${#fields.hasErrors('startDate')} ? 'has-error'">
+                <label for="startDate">Date de début</label>
+                <input type="date" th:field="*{startDate}" required>
+                <span class="field-error" th:errors="*{startDate}"></span>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('endDate') or #fields.hasErrors('periodValid')} ? 'has-error'">
+                <label for="endDate">Date de fin</label>
+                <input type="date" th:field="*{endDate}" required>
+                <span class="field-error" th:errors="*{endDate}"></span>
+                <span class="field-error" th:errors="*{periodValid}"></span>
+            </div>
+
+            <div class="field" th:classappend="${#fields.hasErrors('status')} ? 'has-error'">
+                <label for="status">Statut</label>
+                <select th:field="*{status}">
+                    <option th:each="st : ${statuses}" th:value="${st}" th:text="${st.label}">Statut</option>
+                </select>
+                <span class="field-error" th:errors="*{status}"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Enregistrer</button>
+            <a class="btn btn-secondary"
+               th:href="${internshipId == null} ? @{/admin/internships} : @{/admin/internships/{id}(id=${internshipId})}">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

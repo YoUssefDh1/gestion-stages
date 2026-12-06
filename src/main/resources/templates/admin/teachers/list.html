@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Enseignants')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Enseignants</h1>
+            <p class="subtitle" th:text="${#lists.size(teachers)} + ' enseignant(s)'">0 enseignant(s)</p>
+        </div>
+        <a class="btn" th:href="@{/admin/teachers/new}">Ajouter un enseignant</a>
+    </div>
+
+    <div class="card">
+        <p th:if="${#lists.isEmpty(teachers)}" class="empty">Aucun enseignant enregistré.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(teachers)}">
+            <table>
+                <thead><tr><th>Nom</th><th>Département</th><th>Étudiants encadrés</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="t : ${teachers}">
+                    <td>
+                        <strong th:text="${t.fullName}">Nom</strong>
+                        <div class="muted" th:text="${t.email}">email</div>
+                    </td>
+                    <td th:text="${t.department} ?: '—'">Informatique</td>
+                    <td>
+                        <span th:if="${#lists.isEmpty(t.students)}" class="muted">Aucun</span>
+                        <span th:each="s, it : ${t.students}"
+                              th:text="${s.fullName + (it.last ? '' : ', ')}">Étudiant</span>
+                    </td>
+                    <td class="actions">
+                        <a class="btn btn-secondary btn-sm" th:href="@{/admin/teachers/{id}/edit(id=${t.id})}">Modifier</a>
+                        <form th:action="@{/admin/teachers/{id}/delete(id=${t.id})}" method="post"
+                              onsubmit="return confirm('Supprimer cet enseignant et son compte ?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
