@@ -8,10 +8,10 @@
 
     <div class="page-header">
         <div>
-            <a th:href="@{/admin/internships}">← Tous les stages</a>
+            <a class="back-link" th:href="@{/admin/internships}"><svg class="icon icon-sm" aria-hidden="true"><use href="/images/icons.svg#i-arrow-left"/></svg>Tous les stages</a>
             <h1>Suivi du stage</h1>
         </div>
-        <div class="form-actions" style="margin:0">
+        <div class="header-actions">
             <a class="btn btn-secondary" th:href="@{/admin/internships/{id}/edit(id=${internship.id})}">Modifier</a>
             <form th:action="@{/admin/internships/{id}/delete(id=${internship.id})}" method="post"
                   onsubmit="return confirm('Supprimer ce stage et tout son suivi ?');">

@@ -3,25 +3,49 @@
 <head th:replace="~{fragments/layout :: head('Connexion')}"></head>
 <body>
 <main class="login-page">
-    <div class="card login-card">
-        <h1>Gestion des stages</h1>
-        <p class="muted">Connectez-vous avec votre email institutionnel.</p>
+    <section class="login-art" aria-label="Présentation">
+        <div class="brand">Gestion des stages</div>
 
-        <div class="alert alert-error" th:if="${param.error}" role="alert">Identifiant ou mot de passe incorrect.</div>
-        <div class="alert alert-success" th:if="${param.logout}" role="status">Vous êtes déconnecté.</div>
+        <div>
+            <h1>Chaque stage suivi, de l'affectation au dernier livrable.</h1>
+            <ul class="login-roles">
+                <li>
+                    <svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-dashboard"/></svg>
+                    <div><strong>Administration</strong><span>Étudiants, entreprises, affectations et statistiques</span></div>
+                </li>
+                <li>
+                    <svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-teachers"/></svg>
+                    <div><strong>Enseignants encadrants</strong><span>Étapes à valider, réunions de suivi, observations</span></div>
+                </li>
+                <li>
+                    <svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-students"/></svg>
+                    <div><strong>Étudiants stagiaires</strong><span>Avancement, livrables et retours de l'encadrant</span></div>
+                </li>
+            </ul>
+        </div>
+    </section>
 
-        <form th:action="@{/login}" method="post">
-            <div class="field">
-                <label for="username">Email</label>
-                <input type="text" id="username" name="username" autocomplete="username" required autofocus>
-            </div>
-            <div class="field">
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" autocomplete="current-password" required>
-            </div>
-            <button type="submit" class="btn">Se connecter</button>
-        </form>
-    </div>
+    <section class="login-panel">
+        <div class="login-card">
+            <h2>Connexion</h2>
+            <p class="lead">Connectez-vous avec votre email institutionnel.</p>
+
+            <div class="alert alert-error" th:if="${param.error}" role="alert">Identifiant ou mot de passe incorrect.</div>
+            <div class="alert alert-success" th:if="${param.logout}" role="status">Vous êtes déconnecté.</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="field">
+                    <label for="username">Email</label>
+                    <input type="text" id="username" name="username" autocomplete="username" placeholder="prenom.nom@iit.tn" required autofocus>
+                </div>
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn">Se connecter</button>
+            </form>
+        </div>
+    </section>
 </main>
 </body>
 </html>

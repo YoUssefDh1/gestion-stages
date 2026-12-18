@@ -1,5 +1,6 @@
 import { api } from '../../api.js';
 import { banner, clear, el, loading, pageHeader } from '../../dom.js';
+import { internshipStatusLabel } from '../../labels.js';
 
 export async function render(view) {
     clear(view);
@@ -29,7 +30,7 @@ export async function render(view) {
         const statusCard = el('div', { class: 'card' }, el('h2', { text: 'Stages par statut' }));
         Object.entries(stats.internshipsByStatus).forEach(([status, count]) => {
             statusCard.append(el('div', { class: 'bar-row' },
-                el('span', { text: status }),
+                el('span', { text: internshipStatusLabel(status) }),
                 el('div', { class: 'bar' },
                     el('span', { style: { width: `${stats.totalInternships ? count * 100 / stats.totalInternships : 0}%` } })),
                 el('span', { class: 'count', text: String(count) })));

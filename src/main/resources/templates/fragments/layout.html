@@ -8,39 +8,66 @@
 </head>
 <body>
 
-<header th:fragment="navbar" class="navbar">
-    <a class="brand" th:href="@{/}">Gestion des stages</a>
+<!-- Side rail: an icon rail by default that opens over the sheet on hover or keyboard focus (CSS only).
+     The active destination carries aria-current="page" and is drawn as a tab of the sheet. -->
+<header th:fragment="navbar" class="navbar" th:with="path=${currentPath != null ? currentPath : ''}">
+    <div class="rail-head">
+        <a class="brand" th:href="@{/}" title="Gestion des stages">
+            <span class="brand-text"><strong>Gestion des stages</strong><small>IIT · Suivi des stagiaires</small></span>
+        </a>
+    </div>
 
-    <nav sec:authorize="hasRole('ADMIN')">
-        <a th:href="@{/admin}" th:classappend="${currentPath == '/admin'} ? 'active'">Tableau de bord</a>
-        <a th:href="@{/admin/students}"
-           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/students')} ? 'active'">Étudiants</a>
-        <a th:href="@{/admin/teachers}"
-           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/teachers')} ? 'active'">Enseignants</a>
-        <a th:href="@{/admin/companies}"
-           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/companies')} ? 'active'">Entreprises</a>
-        <a th:href="@{/admin/internships}"
-           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin/internships')} ? 'active'">Stages</a>
-    </nav>
-    <nav sec:authorize="hasRole('TEACHER')">
-        <a th:href="@{/teacher}"
-           th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/teacher')} ? 'active'">Mes étudiants</a>
-    </nav>
-    <nav sec:authorize="hasRole('STUDENT')">
-        <a th:href="@{/student}" th:classappend="${currentPath == '/student'} ? 'active'">Mon stage</a>
-        <a th:href="@{/student/progress}" th:classappend="${currentPath == '/student/progress'} ? 'active'">Avancement</a>
-        <a th:href="@{/student/deliverables}" th:classappend="${currentPath == '/student/deliverables'} ? 'active'">Livrables</a>
-    </nav>
-    <nav sec:authorize="!isAuthenticated()"></nav>
+    <th:block sec:authorize="hasRole('ADMIN')">
+        <nav aria-label="Navigation administrateur">
+            <a th:replace="~{fragments/layout :: navLink(@{/admin}, 'i-dashboard', 'Tableau de bord', ${path == '/admin'})}"></a>
+            <a th:replace="~{fragments/layout :: navLink(@{/admin/students}, 'i-students', 'Étudiants', ${#strings.startsWith(path, '/admin/students')})}"></a>
+            <a th:replace="~{fragments/layout :: navLink(@{/admin/teachers}, 'i-teachers', 'Enseignants', ${#strings.startsWith(path, '/admin/teachers')})}"></a>
+            <a th:replace="~{fragments/layout :: navLink(@{/admin/companies}, 'i-companies', 'Entreprises', ${#strings.startsWith(path, '/admin/companies')})}"></a>
+            <a th:replace="~{fragments/layout :: navLink(@{/admin/internships}, 'i-internships', 'Stages', ${#strings.startsWith(path, '/admin/internships')})}"></a>
+        </nav>
+    </th:block>
+    <th:block sec:authorize="hasRole('TEACHER')">
+        <nav aria-label="Navigation enseignant">
+            <a th:replace="~{fragments/layout :: navLink(@{/teacher}, 'i-students', 'Mes étudiants', ${#strings.startsWith(path, '/teacher')})}"></a>
+        </nav>
+    </th:block>
+    <th:block sec:authorize="hasRole('STUDENT')">
+        <nav aria-label="Navigation étudiant">
+            <a th:replace="~{fragments/layout :: navLink(@{/student}, 'i-internships', 'Mon stage', ${path == '/student'})}"></a>
+            <a th:replace="~{fragments/layout :: navLink(@{/student/progress}, 'i-progress', 'Avancement', ${path == '/student/progress'})}"></a>
+            <a th:replace="~{fragments/layout :: navLink(@{/student/deliverables}, 'i-deliverables', 'Livrables', ${path == '/student/deliverables'})}"></a>
+        </nav>
+    </th:block>
 
-    <div class="user" sec:authorize="isAuthenticated()">
-        <a th:href="@{/app/}" title="Version client (CSR) de l'application">Version CSR</a>
-        <span sec:authentication="principal.displayName">Utilisateur</span>
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Déconnexion</button>
-        </form>
+    <div class="rail-foot" sec:authorize="isAuthenticated()"
+         th:with="name=${#authentication.principal.displayName}, parts=${name.split(' ')}">
+        <a class="rail-switch" th:href="@{/app/}" title="Même application, rendue dans le navigateur (CSR)">
+            <svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-switch"/></svg>
+            <span class="label">Interface CSR</span>
+        </a>
+        <div class="user">
+            <span class="avatar" aria-hidden="true"
+                  th:text="${parts.length > 1 ? parts[0].substring(0, 1) + parts[1].substring(0, 1) : name.substring(0, 1)}">AT</span>
+            <span class="user-meta">
+                <strong th:text="${name}">Utilisateur</strong>
+                <small sec:authorize="hasRole('ADMIN')">Administration</small>
+                <small sec:authorize="hasRole('TEACHER')">Enseignant encadrant</small>
+                <small sec:authorize="hasRole('STUDENT')">Étudiant stagiaire</small>
+            </span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" title="Déconnexion" aria-label="Déconnexion">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/images/icons.svg#i-logout"/></svg>
+                </button>
+            </form>
+        </div>
     </div>
 </header>
+
+<a th:fragment="navLink(href, icon, label, active)" th:href="${href}" th:title="${label}"
+   th:attr="aria-current=${active} ? 'page' : null">
+    <svg class="icon" aria-hidden="true"><use th:href="'/images/icons.svg#' + ${icon}"/></svg>
+    <span class="label" th:text="${label}">Lien</span>
+</a>
 
 <div th:fragment="flash">
     <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}" role="status"></div>

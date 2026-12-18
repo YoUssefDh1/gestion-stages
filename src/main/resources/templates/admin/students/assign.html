@@ -35,7 +35,7 @@
             </div>
         </form>
 
-        <form th:if="${student.hasSupervisor()}" method="post" style="margin-top:1rem"
+        <form th:if="${student.hasSupervisor()}" method="post" class="form-section"
               th:action="@{/admin/students/{id}/supervisor/remove(id=${student.id})}">
             <p class="muted">
                 Encadrant actuel : <strong th:text="${student.supervisor.fullName}">Nom</strong>
