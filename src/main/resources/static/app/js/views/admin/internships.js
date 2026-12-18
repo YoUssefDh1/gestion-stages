@@ -3,13 +3,7 @@ import {
     banner, clear, el, empty, field, formToObject, loading, pageHeader,
     selectField, showFieldErrors
 } from '../../dom.js';
-
-const statuses = [
-    { value: 'PLANNED', label: 'Planifié' },
-    { value: 'IN_PROGRESS', label: 'En cours' },
-    { value: 'COMPLETED', label: 'Terminé' },
-    { value: 'CANCELLED', label: 'Annulé' }
-];
+import { INTERNSHIP_STATUSES as statuses } from '../../labels.js';
 
 export async function render(view, params = {}) {
     clear(view);

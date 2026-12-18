@@ -4,7 +4,8 @@
 <body>
 <header th:replace="~{fragments/layout :: navbar}"></header>
 <main class="container">
-    <div class="card">
+    <div class="card state-card">
+        <span class="state-icon"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-alert"/></svg></span>
         <h1>Une erreur est survenue</h1>
         <p class="muted" th:text="'Code ' + ${status} + ' — ' + ${error}">Erreur</p>
         <a class="btn btn-secondary" th:href="@{/}">Retour à l'accueil</a>

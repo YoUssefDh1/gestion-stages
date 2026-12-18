@@ -4,7 +4,8 @@
 <body>
 <header th:replace="~{fragments/layout :: navbar}"></header>
 <main class="container">
-    <div class="card">
+    <div class="card state-card">
+        <span class="state-icon"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-alert"/></svg></span>
         <h1>Accès refusé</h1>
         <p class="muted">Cette page n'est pas accessible avec votre profil.</p>
         <a class="btn btn-secondary" th:href="@{/}">Retour à mon espace</a>

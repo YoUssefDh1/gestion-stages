@@ -11,7 +11,7 @@
             <h1>Mon stage</h1>
             <p class="subtitle">Informations, étapes et retours de votre encadrant</p>
         </div>
-        <div class="form-actions" style="margin:0" th:if="${internship != null}">
+        <div class="header-actions" th:if="${internship != null}">
             <a class="btn" th:href="@{/student/progress}">Déclarer mon avancement</a>
             <a class="btn btn-secondary" th:href="@{/student/deliverables}">Déposer un livrable</a>
         </div>
