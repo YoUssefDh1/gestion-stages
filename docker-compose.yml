@@ -25,6 +25,9 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-stages}
       APP_DEFAULT_PASSWORD: ${APP_DEFAULT_PASSWORD:-changeme}
       APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-admin123}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-gestion-stages-development-secret-change-in-production-2026}
+      APP_JWT_EXPIRATION_MINUTES: ${APP_JWT_EXPIRATION_MINUTES:-60}
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
     ports:
       - "8080:8080"
     restart: unless-stopped

@@ -25,6 +25,14 @@ class SecurityAccessTest extends SsrWebTestSupport {
     }
 
     @Test
+    void jwtLoginDoesNotRequireASeparateCsrfToken() throws Exception {
+        mvc.perform(post("/api/auth/login")
+                        .contentType("application/json")
+                        .content("{}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void anonymousUserIsRedirectedToLogin() throws Exception {
         mvc.perform(get("/admin/students"))
                 .andExpect(status().is3xxRedirection())

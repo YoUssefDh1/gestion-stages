@@ -11,6 +11,13 @@ spring:
 
 server:
   port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${APP_COOKIE_SECURE:false}
   error:
     whitelabel:
       enabled: false
@@ -26,3 +33,10 @@ app:
     admin-password: ${APP_ADMIN_PASSWORD:admin123}
     # Initial password given to accounts created by the admin (students / teachers).
     default-password: ${APP_DEFAULT_PASSWORD:changeme}
+    jwt:
+      issuer: gestion-stages
+      secret: ${APP_JWT_SECRET:gestion-stages-development-secret-change-in-production-2026}
+      expiration-minutes: ${APP_JWT_EXPIRATION_MINUTES:60}
+      cookie-name: ACCESS_TOKEN
+      cookie-secure: ${APP_COOKIE_SECURE:false}
+      cookie-same-site: lax
