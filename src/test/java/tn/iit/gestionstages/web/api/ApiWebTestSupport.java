@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tn.iit.gestionstages.security.SecurityConfig;
+import tn.iit.gestionstages.security.JwtTokenService;
 import tn.iit.gestionstages.service.CompanyService;
 import tn.iit.gestionstages.service.DeliverableService;
 import tn.iit.gestionstages.service.InternshipService;
@@ -23,6 +24,9 @@ public abstract class ApiWebTestSupport {
 
     @Autowired
     protected MockMvc mvc;
+
+    @MockitoBean
+    protected JwtTokenService jwtTokenService;
 
     @MockitoBean
     protected StudentService studentService;
