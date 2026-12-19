@@ -18,6 +18,9 @@ import tn.iit.gestionstages.domain.Role;
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+    private static final String AUTHORIZATION = "Authorization";
+    private static final String BEARER_PREFIX = "Bearer ";
+
     private final JwtTokenService jwtTokenService;
 
     @Override
@@ -31,16 +34,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
+    /** True when the request authenticates with an {@code Authorization: Bearer} header. */
+    public static boolean carriesBearerToken(HttpServletRequest request) {
+        String authorization = request.getHeader(AUTHORIZATION);
+        return authorization != null && authorization.startsWith(BEARER_PREFIX);
+    }
+
     private Optional<String> extractToken(HttpServletRequest request) {
-        String authorization = request.getHeader("Authorization");
-        if (authorization != null && authorization.startsWith("Bearer ")) {
-            return Optional.of(authorization.substring(7).trim()).filter(value -> !value.isEmpty());
+        if (carriesBearerToken(request)) {
+            return Optional.of(request.getHeader(AUTHORIZATION).substring(BEARER_PREFIX.length()).trim())
+                    .filter(value -> !value.isEmpty());
         }
         if (request.getCookies() == null) {
             return Optional.empty();
         }
         for (Cookie cookie : request.getCookies()) {
-            if (jwtTokenService.getCookieName().equals(cookie.getName()) && !cookie.getValue().isBlank()) {
+            if (cookie.getName().equals(jwtTokenService.getCookieName()) && !cookie.getValue().isBlank()) {
                 return Optional.of(cookie.getValue());
             }
         }
