@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport – Gestion des stages et du suivi des étudiants</title>
+<style>
+  @page {
+    size: A4;
+    margin: 1.8cm 1.8cm 1.9cm 1.8cm;
+    @bottom-left { content: "Gestion des stages et du suivi des étudiants"; font: 8pt "Segoe UI", sans-serif; color: #6B5E63; }
+    @bottom-right { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #5C1530; }
+  }
+  @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  :root { --merlot: #5C1530; --merlot-2: #7A1D3D; --ink: #1F1A1C; --muted: #6B5E63; --line: #E4D6DB; --tint: #F8EFF2; --paper: #FBF4EC; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Cambria, "Times New Roman", serif; font-size: 10.3pt; line-height: 1.4; color: var(--ink); hyphens: auto; }
+  p { margin: 0 0 0.55em; text-align: justify; }
+  h1, h2, h3, .sans { font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { break-before: page; font-size: 19pt; font-weight: 600; color: var(--merlot); margin: 0 0 0.6em; padding-bottom: 0.25em; border-bottom: 1.5pt solid var(--merlot); }
+  h1 .num { color: var(--merlot-2); margin-right: 0.35em; }
+  h2 { font-size: 13pt; font-weight: 600; color: var(--merlot); margin: 0.9em 0 0.35em; break-after: avoid; }
+  h3 { font-size: 10.5pt; font-weight: 600; color: var(--ink); margin: 0.6em 0 0.25em; break-after: avoid; }
+  ul, ol { margin: 0 0 0.6em; padding-left: 1.3em; }
+  li { margin-bottom: 0.15em; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; }
+  code { background: #F4EEF0; padding: 0 0.2em; border-radius: 2px; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; line-height: 1.35; background: #F7F3F4; border-left: 2.5pt solid var(--merlot-2); padding: 0.55em 0.8em; margin: 0.3em 0 0.8em; white-space: pre-wrap; break-inside: avoid; }
+  strong { font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0.4em 0 0.9em; font-size: 9.3pt; line-height: 1.35; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { font-family: "Segoe UI", sans-serif; font-weight: 600; font-size: 8.8pt; text-align: left; color: #fff; background: var(--merlot); padding: 0.35em 0.5em; }
+  td { padding: 0.32em 0.5em; border-bottom: 0.5pt solid var(--line); vertical-align: top; text-align: left; }
+  tbody tr:nth-child(even) td { background: #FCF8F9; }
+  td.c, th.c { text-align: center; }
+  td.r, th.r { text-align: right; }
+  .tcap { font-family: "Segoe UI", sans-serif; font-size: 8.6pt; color: var(--muted); margin: -0.5em 0 1em; }
+
+  figure { margin: 0.4em 0 0.2em; break-inside: avoid; text-align: center; }
+  figure img { display: block; margin: 0 auto; max-width: 100%; }
+  figcaption { font-family: "Segoe UI", sans-serif; font-size: 8.8pt; color: var(--muted); margin-top: 0.35em; }
+  figcaption b { color: var(--merlot); font-weight: 600; }
+  .comment { background: var(--paper); border-left: 2.5pt solid #C9A27A; padding: 0.5em 0.8em 0.2em; margin: 0.35em 0 0.8em; break-inside: avoid; font-size: 9.5pt; line-height: 1.38; }
+  .comment p { margin-bottom: 0.35em; }
+  .comment .k { font-family: "Segoe UI", sans-serif; font-weight: 600; font-size: 8.8pt; color: var(--merlot); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 0.3em; }
+  .keep { break-inside: avoid; }
+  .pb { break-before: page; }
+  h1.flow { break-before: auto; margin-top: 1.2em; }
+  .note { font-size: 9.5pt; color: var(--muted); }
+  .callout { border: 0.75pt solid var(--line); background: var(--tint); padding: 0.55em 0.85em; margin: 0.5em 0 0.9em; break-inside: avoid; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Cover */
+  .cover { page: cover; height: 297mm; position: relative; overflow: hidden; font-family: "Segoe UI", sans-serif; color: var(--ink); }
+  .cover .band { position: absolute; inset: 0 0 auto 0; height: 92mm; background: linear-gradient(135deg, #3A0D1F 0%, #5C1530 55%, #7A1D3D 100%); }
+  .cover .inst { position: absolute; top: 22mm; left: 22mm; right: 22mm; color: #F3DCE4; font-size: 10.5pt; letter-spacing: 0.02em; line-height: 1.5; }
+  .cover .inst b { color: #fff; font-weight: 600; font-size: 12pt; }
+  .cover .kicker { position: absolute; top: 108mm; left: 22mm; font-size: 10pt; font-weight: 600; color: var(--merlot-2); letter-spacing: 0.16em; text-transform: uppercase; }
+  .cover .title { position: absolute; top: 118mm; left: 22mm; right: 22mm; font-size: 30pt; font-weight: 600; line-height: 1.12; color: #2A0A17; }
+  .cover .subtitle { position: absolute; top: 160mm; left: 22mm; right: 30mm; font-size: 12pt; color: var(--muted); line-height: 1.5; }
+  .cover .rule { position: absolute; top: 185mm; left: 22mm; width: 30mm; height: 2pt; background: var(--merlot); }
+  .cover .meta { position: absolute; top: 195mm; left: 22mm; right: 22mm; font-size: 10pt; line-height: 1.6; }
+  .cover .meta table { font-size: 10pt; margin: 0; width: auto; }
+  .cover .meta td { border: 0; padding: 0.1em 1.2em 0.1em 0; background: none !important; }
+  .cover .meta td:first-child { color: var(--muted); }
+  .cover .foot { position: absolute; bottom: 18mm; left: 22mm; right: 22mm; font-size: 9pt; color: var(--muted); display: flex; justify-content: space-between; border-top: 0.75pt solid var(--line); padding-top: 4mm; }
+
+  /* Table of contents */
+  .toc h1 { break-before: auto; }
+  .toc ol { list-style: none; padding: 0; margin: 0; font-family: "Segoe UI", sans-serif; }
+  .toc li { display: flex; align-items: baseline; margin: 0; padding: 0.12em 0; font-size: 9.8pt; }
+  .toc li.l1 { font-weight: 600; color: var(--merlot); margin-top: 0.4em; font-size: 10.3pt; }
+  .toc li.l2 { padding-left: 1.6em; color: var(--ink); }
+  .toc li .t { flex: 0 1 auto; }
+  .toc li .dots { flex: 1 1 auto; border-bottom: 0.75pt dotted #B9A6AE; margin: 0 0.4em; transform: translateY(-0.25em); }
+  .toc li .pn { flex: 0 0 auto; min-width: 1.4em; text-align: right; }
+  .toc .figs { margin-top: 0.9em; }
+  .toc .figs li { font-size: 9pt; padding: 0.06em 0; color: var(--ink); font-weight: 400; }
+  .toc .figs li.l1 { font-size: 10.3pt; font-weight: 600; color: var(--merlot); padding-bottom: 0.25em; }
+
+  .annex h1 { font-size: 16pt; }
+  .endpoints td:first-child { width: 7.5em; white-space: nowrap; font-family: Consolas, monospace; font-size: 8.4pt; font-weight: 700; color: var(--merlot-2); }
+  .endpoints td:nth-child(2) { font-family: Consolas, monospace; font-size: 8.4pt; }
+  .endpoints { font-size: 8.8pt; }
+  .endpoints td { padding: 0.2em 0.45em; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COUVERTURE ============================ -->
+<section class="cover">
+  <div class="band"></div>
+  <div class="inst">
+    <b>Institut International de Technologie</b><br>
+    Architectures logicielles évoluées : Framework Spring<br>
+    Mini-projet · A.U. 2026/2027 · Semestre 2
+  </div>
+  <div class="kicker">Rapport de mini-projet</div>
+  <div class="title">Gestion des stages<br>et du suivi des étudiants</div>
+  <div class="subtitle">Application Spring Boot en architecture multicouche, avec une interface
+    rendue côté serveur (Thymeleaf) et une interface rendue côté client (JavaScript + API REST),
+    conteneurisée avec Docker.</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <table>
+      <tr><td>Étudiant 1</td><td>Interface web SSR, intégration de l'interface</td><td class="mono">@YoUssefDh1</td></tr>
+      <tr><td>Étudiant 2</td><td>API REST et application CSR</td><td class="mono">@jecem-ben-slama</td></tr>
+      <tr><td>Étudiant 3</td><td>Persistance, services, Docker, CI, sécurité JWT</td><td class="mono">@maazoundali</td></tr>
+      <tr><td>Enseignant</td><td>M. Mohamed Zayani</td><td></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Dépôt : github.com/YoUssefDh1 · gestion-stages</span><span>Décembre 2026</span></div>
+</section>
+
+<!-- ============================ SOMMAIRE ============================ -->
+<section class="toc">
+  <h1>Sommaire</h1>
+  <ol>
+    <li class="l1"><span class="t">1. Introduction et cahier des charges</span><span class="dots"></span><span class="pn" data-target="s1">3</span></li>
+    <li class="l2"><span class="t">1.1 Contexte et objectifs</span><span class="dots"></span><span class="pn" data-target="s11">3</span></li>
+    <li class="l2"><span class="t">1.2 Acteurs</span><span class="dots"></span><span class="pn" data-target="s12">3</span></li>
+    <li class="l2"><span class="t">1.3 Exigences fonctionnelles</span><span class="dots"></span><span class="pn" data-target="s13">4</span></li>
+    <li class="l2"><span class="t">1.4 Exigences non fonctionnelles</span><span class="dots"></span><span class="pn" data-target="s14">5</span></li>
+    <li class="l1"><span class="t">2. Architecture logicielle</span><span class="dots"></span><span class="pn" data-target="s2">6</span></li>
+    <li class="l2"><span class="t">2.1 Style architectural retenu</span><span class="dots"></span><span class="pn" data-target="s21">6</span></li>
+    <li class="l2"><span class="t">2.2 Découpage logique</span><span class="dots"></span><span class="pn" data-target="s22">6</span></li>
+    <li class="l2"><span class="t">2.3 Découpage physique</span><span class="dots"></span><span class="pn" data-target="s23">7</span></li>
+    <li class="l2"><span class="t">2.4 Justification des choix</span><span class="dots"></span><span class="pn" data-target="s24">7</span></li>
+    <li class="l1"><span class="t">3. Conception UML</span><span class="dots"></span><span class="pn" data-target="s3">8</span></li>
+    <li class="l2"><span class="t">3.1 Diagramme de paquetages</span><span class="dots"></span><span class="pn" data-target="s31">8</span></li>
+    <li class="l2"><span class="t">3.2 Diagrammes de classes par couche</span><span class="dots"></span><span class="pn" data-target="s32">9</span></li>
+    <li class="l2"><span class="t">3.3 Diagramme de déploiement</span><span class="dots"></span><span class="pn" data-target="s33">14</span></li>
+    <li class="l2"><span class="t">3.4 Diagrammes de séquence SSR et CSR</span><span class="dots"></span><span class="pn" data-target="s34">14</span></li>
+    <li class="l1"><span class="t">4. Réalisation technique</span><span class="dots"></span><span class="pn" data-target="s4">17</span></li>
+    <li class="l2"><span class="t">4.1 Technologies utilisées</span><span class="dots"></span><span class="pn" data-target="s41">17</span></li>
+    <li class="l2"><span class="t">4.2 Endpoints REST</span><span class="dots"></span><span class="pn" data-target="s42">17</span></li>
+    <li class="l2"><span class="t">4.3 Persistance</span><span class="dots"></span><span class="pn" data-target="s43">18</span></li>
+    <li class="l2"><span class="t">4.4 Validation et gestion des erreurs</span><span class="dots"></span><span class="pn" data-target="s44">18</span></li>
+    <li class="l1"><span class="t">5. Collaboration et intégration</span><span class="dots"></span><span class="pn" data-target="s5">19</span></li>
+    <li class="l1"><span class="t">6. Tests et déploiement</span><span class="dots"></span><span class="pn" data-target="s6">20</span></li>
+    <li class="l1"><span class="t">Conclusion</span><span class="dots"></span><span class="pn" data-target="s7">22</span></li>
+    <li class="l1"><span class="t">Annexe A – Liste complète des endpoints REST</span><span class="dots"></span><span class="pn" data-target="sA">23</span></li>
+  </ol>
+  <ol class="figs">
+    <li class="l1"><span class="t">Liste des figures</span></li>
+    <li><span class="t">Figure 1 – Diagramme de cas d'utilisation</span><span class="dots"></span><span class="pn" data-target="f1">4</span></li>
+    <li><span class="t">Figure 2 – Architecture en couches</span><span class="dots"></span><span class="pn" data-target="f2">6</span></li>
+    <li><span class="t">Figure 3 – Diagramme de paquetages</span><span class="dots"></span><span class="pn" data-target="f3">8</span></li>
+    <li><span class="t">Figure 4 – Classes du domaine (entités JPA)</span><span class="dots"></span><span class="pn" data-target="f4">9</span></li>
+    <li><span class="t">Figure 5 – Classes de la couche persistance</span><span class="dots"></span><span class="pn" data-target="f5">10</span></li>
+    <li><span class="t">Figure 6 – Classes de la couche métier</span><span class="dots"></span><span class="pn" data-target="f6">11</span></li>
+    <li><span class="t">Figure 7 – Classes de la présentation SSR</span><span class="dots"></span><span class="pn" data-target="f7">12</span></li>
+    <li><span class="t">Figure 8 – Classes de la présentation REST</span><span class="dots"></span><span class="pn" data-target="f8">12</span></li>
+    <li><span class="t">Figure 9 – Classes de la sécurité</span><span class="dots"></span><span class="pn" data-target="f9">13</span></li>
+    <li><span class="t">Figure 10 – Diagramme de déploiement</span><span class="dots"></span><span class="pn" data-target="f10">14</span></li>
+    <li><span class="t">Figure 11 – Séquence SSR : valider une étape</span><span class="dots"></span><span class="pn" data-target="f11">15</span></li>
+    <li><span class="t">Figure 12 – Séquence CSR : valider une étape</span><span class="dots"></span><span class="pn" data-target="f12">16</span></li>
+  </ol>
+</section>
+
+<!-- ============================ 1. INTRODUCTION ============================ -->
+<h1 id="s1"><span class="num">1.</span>Introduction et cahier des charges</h1>
+
+<h2 id="s11">1.1 Contexte et objectifs</h2>
+<p>Chaque année, les étudiants de l'IIT effectuent un stage en entreprise encadré par un enseignant.
+Le suivi de ces stages repose souvent sur des échanges dispersés : courriels, tableurs, documents
+partagés. L'encadrant n'a pas de vue d'ensemble de l'avancement, l'étudiant ne sait pas toujours où
+en est la validation de ses travaux, et l'administration reconstitue à la main les affectations et
+les statistiques.</p>
+<p>Le projet consiste à développer une application web qui centralise ce suivi. Ses objectifs sont :</p>
+<ul>
+  <li>gérer le référentiel : étudiants, enseignants, entreprises d'accueil et stages ;</li>
+  <li>affecter un enseignant encadrant à chaque étudiant ;</li>
+  <li>suivre chaque stage par des <em>étapes</em> (jalons validés ou à revoir), des <em>réunions</em>
+      de suivi, des <em>observations</em> et <em>recommandations</em>, des <em>déclarations d'avancement</em>
+      et des <em>livrables</em> déposés par l'étudiant ;</li>
+  <li>offrir deux interfaces sur le même cœur métier, comme l'exige le sujet : une interface rendue
+      côté serveur (SSR, Thymeleaf) et une interface rendue côté client (CSR, JavaScript qui consomme
+      une API REST JSON) ;</li>
+  <li>livrer une application testée, versionnée sur GitHub et déployable avec Docker.</li>
+</ul>
+
+<h2 id="s12">1.2 Acteurs</h2>
+<p>Trois acteurs humains utilisent le système, chacun correspondant à un rôle de sécurité
+(<code>ADMIN</code>, <code>TEACHER</code>, <code>STUDENT</code>) :</p>
+<ul>
+  <li><strong>Administrateur</strong> (scolarité) : gère le référentiel, crée les stages, affecte
+      les encadrants et consulte les statistiques ;</li>
+  <li><strong>Enseignant encadrant</strong> : suit uniquement les étudiants qui lui sont affectés ;</li>
+  <li><strong>Étudiant stagiaire</strong> : consulte son stage et les retours, déclare son
+      avancement et dépose ses livrables.</li>
+</ul>
+
+<figure id="f1">
+  <img src="figures/cas-utilisation.svg" style="width:60%" alt="Diagramme de cas d'utilisation">
+  <figcaption><b>Figure 1</b> – Diagramme de cas d'utilisation</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Les treize cas d'utilisation du système, regroupés
+  par acteur. Chaque cas nécessite une authentification préalable (relation
+  <code>&lt;&lt;include&gt;&gt;</code>, représentée une fois par acteur pour alléger la figure), par
+  session pour les pages web ou par jeton JWT pour les clients de l'API.</p>
+  <p><span class="k">Pourquoi.</span> Le découpage par acteur correspond directement aux trois
+  espaces de l'application (<code>/admin</code>, <code>/teacher</code>, <code>/student</code> et
+  leurs équivalents <code>/api/...</code>) et aux règles d'autorisation : un acteur n'accède qu'à
+  ses propres cas. Les acteurs n'ont pas d'héritage entre eux, car leurs droits sont disjoints.</p>
+</div>
+
+<h2 id="s13">1.3 Exigences fonctionnelles</h2>
+<table>
+  <thead><tr><th style="width:3.2em">Réf.</th><th>Exigence</th><th style="width:7.5em">Acteur</th></tr></thead>
+  <tbody>
+    <tr><td>EF1</td><td>Créer, consulter, modifier et supprimer les étudiants, enseignants et entreprises (avec contrôle d'unicité des courriels, numéros d'étudiant et noms d'entreprise).</td><td>Administrateur</td></tr>
+    <tr><td>EF2</td><td>Créer automatiquement un compte de connexion lors de la création d'un étudiant ou d'un enseignant.</td><td>Administrateur</td></tr>
+    <tr><td>EF3</td><td>Créer et modifier un stage (sujet, dates, statut, entreprise) ; un étudiant a au plus un stage.</td><td>Administrateur</td></tr>
+    <tr><td>EF4</td><td>Affecter ou retirer l'enseignant encadrant d'un étudiant.</td><td>Administrateur</td></tr>
+    <tr><td>EF5</td><td>Consulter un tableau de bord statistique (stages par statut, par entreprise, étudiants sans encadrant).</td><td>Administrateur</td></tr>
+    <tr><td>EF6</td><td>Lister ses étudiants encadrés et ouvrir la fiche de suivi d'un stage.</td><td>Enseignant</td></tr>
+    <tr><td>EF7</td><td>Définir les étapes d'un stage, puis les valider ou les rejeter avec un commentaire.</td><td>Enseignant</td></tr>
+    <tr><td>EF8</td><td>Planifier des réunions de suivi, puis les clôturer (compte rendu) ou les annuler.</td><td>Enseignant</td></tr>
+    <tr><td>EF9</td><td>Rédiger des observations et des recommandations.</td><td>Enseignant</td></tr>
+    <tr><td>EF10</td><td>Consulter son stage, ses étapes, réunions et retours de l'encadrant.</td><td>Étudiant</td></tr>
+    <tr><td>EF11</td><td>Déclarer son avancement (pourcentage de 0 à 100 et commentaire).</td><td>Étudiant</td></tr>
+    <tr><td>EF12</td><td>Déposer un livrable sous forme de lien (URL http/https).</td><td>Étudiant</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s14">1.4 Exigences non fonctionnelles</h2>
+<table>
+  <thead><tr><th style="width:9em">Catégorie</th><th>Exigence et mise en œuvre</th></tr></thead>
+  <tbody>
+    <tr><td>Sécurité</td><td>Authentification obligatoire ; autorisation par rôle sur chaque URL ; un enseignant n'accède qu'aux stages qu'il encadre ; mots de passe hachés (BCrypt) ; protection CSRF ; cookies <code>HttpOnly</code> et <code>SameSite=Lax</code>.</td></tr>
+    <tr><td>Double interface</td><td>Les interfaces SSR et CSR offrent les mêmes fonctions et partagent le même code métier, sans duplication.</td></tr>
+    <tr><td>Maintenabilité</td><td>Architecture en couches, principes SOLID, contrat de services sous forme d'interfaces, code organisé par paquetage et par responsabilité.</td></tr>
+    <tr><td>Intégrité des données</td><td>Validation des entrées (Bean Validation), contraintes d'unicité en base, règles métier centralisées dans les services, transactions.</td></tr>
+    <tr><td>Portabilité</td><td>Démarrage en une commande avec Docker Compose ; aucune dépendance installée sur le poste hormis Docker.</td></tr>
+    <tr><td>Qualité</td><td>Tests automatisés exécutés à chaque Pull Request par l'intégration continue.</td></tr>
+    <tr><td>Ergonomie</td><td>Interface en français, pensée pour un usage sur ordinateur ; messages d'erreur compréhensibles par l'utilisateur.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 2. ARCHITECTURE ============================ -->
+<h1 id="s2"><span class="num">2.</span>Architecture logicielle</h1>
+
+<h2 id="s21">2.1 Style architectural retenu</h2>
+<p>L'application est un <strong>monolithe modulaire en couches</strong> construit avec Spring Boot.
+Chaque couche ne dépend que de la couche inférieure et la communication passe par des interfaces.
+La particularité du projet est que la couche de présentation est <strong>dédoublée</strong> : deux
+adaptateurs indépendants exposent le même cœur métier.</p>
+<ul>
+  <li><strong>SSR</strong> (<em>Server-Side Rendering</em>) : des contrôleurs Spring MVC
+      (<code>@Controller</code>) remplissent un modèle et Thymeleaf produit une page HTML complète.
+      Les formulaires suivent le motif <em>Post/Redirect/Get</em>.</li>
+  <li><strong>CSR</strong> (<em>Client-Side Rendering</em>) : une application JavaScript (modules ES,
+      sans framework) servie sous <code>/app/</code> appelle une API REST (<code>@RestController</code>)
+      qui ne renvoie que du JSON ; le navigateur construit l'interface.</li>
+</ul>
+<p>Ce style se rapproche d'une architecture hexagonale simplifiée : les services métier forment le
+centre, et les deux présentations comme la persistance sont des adaptateurs branchés autour.</p>
+
+<h2 id="s22">2.2 Découpage logique</h2>
+<figure id="f2">
+  <img src="figures/architecture-couches.svg" style="width:94%" alt="Architecture en couches">
+  <figcaption><b>Figure 2</b> – Architecture en couches de l'application</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Les couches logicielles et le sens des dépendances.
+  Les deux clients du navigateur traversent la chaîne de filtres Spring Security avant d'atteindre
+  leur contrôleur ; les deux présentations appellent les mêmes <em>interfaces</em> de service,
+  implémentées dans <code>service.impl</code> qui seul utilise les dépôts Spring Data.</p>
+  <p><span class="k">Pourquoi.</span> Placer les interfaces de service entre présentation et
+  implémentation applique l'inversion des dépendances (le « D » de SOLID) : un contrôleur ne connaît
+  ni JPA ni l'implémentation. C'est ce qui a permis aux trois membres de travailler en parallèle, et
+  ce qui garantit que SSR et CSR appliquent exactement les mêmes règles métier.</p>
+</div>
+
+<table class="keep">
+  <thead><tr><th style="width:8.5em">Couche</th><th style="width:11em">Paquetage</th><th>Responsabilité</th></tr></thead>
+  <tbody>
+    <tr><td>Présentation SSR</td><td><code>web.ssr</code></td><td>Contrôleurs MVC, objets formulaire validés, gestion des erreurs en pages HTML, messages flash.</td></tr>
+    <tr><td>Présentation REST</td><td><code>web.api</code></td><td>Contrôleurs REST, DTO <code>record</code> de requête et de réponse, erreurs au format <code>ProblemDetail</code>.</td></tr>
+    <tr><td>Sécurité</td><td><code>security</code></td><td>Chaîne de filtres, authentification session et JWT, chargement des utilisateurs.</td></tr>
+    <tr><td>Métier</td><td><code>service</code>, <code>service.impl</code></td><td>Contrat (interfaces + <code>command</code>), règles métier, transactions.</td></tr>
+    <tr><td>Persistance</td><td><code>repository</code></td><td>Interfaces Spring Data JPA et requêtes dérivées.</td></tr>
+    <tr><td>Domaine</td><td><code>domain</code>, <code>exception</code></td><td>Entités JPA au comportement riche, énumérations, exceptions métier typées.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s23">2.3 Découpage physique</h2>
+<p>À l'exécution, l'application est déployée sous forme d'<strong>un seul artefact</strong>
+(<code>app.jar</code>, Tomcat intégré) qui sert à la fois les pages HTML, les fichiers statiques de
+l'application CSR et l'API JSON, sur le même port et la même origine. La base de données est un
+processus séparé : H2 en mémoire pour le développement (profil <code>dev</code>), PostgreSQL 16 dans
+un second conteneur pour le déploiement (profil <code>docker</code>). Le diagramme de déploiement
+détaillé est présenté en section 3.3.</p>
+
+<h2 id="s24">2.4 Justification des choix</h2>
+<table>
+  <thead><tr><th style="width:11em">Choix</th><th>Justification</th></tr></thead>
+  <tbody>
+    <tr><td>Monolithe plutôt que microservices</td><td>Le domaine est cohérent et de taille modeste ; une seule base et un seul déploiement évitent la complexité réseau, la cohérence distribuée et l'orchestration, sans bénéfice ici.</td></tr>
+    <tr><td>Même origine pour SSR, CSR et API</td><td>Pas de configuration CORS ; la session et le jeton CSRF fonctionnent pour les deux interfaces ; un seul conteneur applicatif.</td></tr>
+    <tr><td>Contrat de services partagé</td><td>Interfaces et <code>record</code> <code>command</code> écrits dès le premier commit : chaque membre a pu coder contre le contrat avant que l'implémentation n'existe.</td></tr>
+    <tr><td>Modèle de domaine riche</td><td>Les transitions d'état (<code>validate()</code>, <code>reject()</code>, <code>complete()</code>, <code>cancel()</code>) vivent dans les entités : la règle est écrite une fois et ne peut pas être contournée par un contrôleur.</td></tr>
+    <tr><td>DTO distincts des entités</td><td>Les entités ne sont jamais sérialisées en JSON : pas de cycles de relations, pas de fuite de champs internes (mot de passe, relations paresseuses), contrat d'API stable.</td></tr>
+    <tr><td>JavaScript sans framework</td><td>Aucune chaîne de build côté client ; l'application CSR est servie comme fichiers statiques par Spring Boot et reste lisible pour la soutenance.</td></tr>
+    <tr><td>Session + JWT</td><td>La session sert les pages web ; le JWT (en-tête <code>Bearer</code> ou cookie <code>HttpOnly</code>) permet à un client externe d'appeler l'API sans état côté serveur.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 3. CONCEPTION UML ============================ -->
+<h1 id="s3"><span class="num">3.</span>Conception UML</h1>
+<p>Les diagrammes ont été écrits en PlantUML (sources dans <code>docs/rapport/uml/</code>) et
+reflètent le code livré. Pour rester lisibles, les diagrammes de classes détaillent une
+fonctionnalité représentative, la <strong>gestion des étapes d'un stage</strong>, et résument les
+classes construites sur le même modèle.</p>
+
+<h2 id="s31">3.1 Diagramme de paquetages</h2>
+<figure id="f3">
+  <img src="figures/paquetages.svg" style="width:96%" alt="Diagramme de paquetages">
+  <figcaption><b>Figure 3</b> – Diagramme de paquetages de <code>tn.iit.gestionstages</code></figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Les paquetages Java et leurs dépendances. Les deux
+  présentations (<code>web.ssr</code>, <code>web.api</code>) sont découpées par espace
+  (<code>admin</code>, <code>teacher</code>, <code>student</code>) et par rôle technique
+  (formulaires, DTO, gestion des erreurs). Toutes les flèches descendent vers <code>service</code>,
+  puis vers <code>repository</code> et <code>domain</code>.</p>
+  <p><span class="k">Pourquoi.</span> Le graphe est sans cycle et les présentations ne dépendent que
+  du contrat <code>service</code> (interfaces et <code>command</code>), jamais de
+  <code>service.impl</code> ni de <code>repository</code>. Ce découpage a aussi servi de
+  <em>règle d'appartenance</em> pour le travail en équipe : chaque membre possédait ses paquetages,
+  ce qui a évité les conflits Git (section 5). <code>config</code> contient le jeu de données de
+  démonstration, qui passe lui aussi par les services.</p>
+</div>
+
+<h2 id="s32">3.2 Diagrammes de classes par couche</h2>
+<h3>a) Domaine</h3>
+<figure id="f4">
+  <img src="figures/classes-domaine.svg" style="width:100%" alt="Classes du domaine">
+  <figcaption><b>Figure 4</b> – Classes du domaine (entités JPA et énumérations)</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Le modèle persistant. <code>Person</code> est une
+  super-classe <code>@MappedSuperclass</code> commune à <code>Student</code> et <code>Teacher</code>.
+  Un étudiant a au plus un encadrant et au plus un stage ; un stage appartient à une entreprise et
+  <em>compose</em> ses étapes, réunions, observations, déclarations d'avancement et livrables.
+  <code>AppUser</code> porte les informations de connexion et est relié à la personne
+  correspondante.</p>
+  <p><span class="k">Pourquoi.</span> La composition (losange plein) traduit le cycle de vie : les
+  éléments de suivi n'existent pas sans leur stage, d'où <code>cascade = ALL</code> et
+  <code>orphanRemoval</code>. Séparer <code>AppUser</code> de <code>Person</code> isole les données de
+  sécurité des données métier. <code>@MappedSuperclass</code> évite une table d'héritage inutile, car
+  on ne recherche jamais « toutes les personnes ». Les statuts sont des énumérations portant leur
+  libellé français, et les transitions sont des méthodes de l'entité (par exemple
+  <code>Milestone.validate(feedback)</code>), ce qui empêche un état incohérent.</p>
+</div>
+
+<h3>b) Persistance</h3>
+<figure id="f5">
+  <img src="figures/classes-persistance.svg" style="width:84%" alt="Classes de la persistance">
+  <figcaption><b>Figure 5</b> – Interfaces de la couche persistance (Spring Data JPA)</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Les dépôts, tous des interfaces héritant de
+  <code>JpaRepository&lt;T, Long&gt;</code>. Les méthodes listées sont les requêtes ajoutées au CRUD
+  hérité, par exemple <code>findByIdAndInternshipId</code> ou la projection
+  <code>CompanyInternshipCount</code> utilisée par les statistiques.</p>
+  <p><span class="k">Pourquoi.</span> Spring Data génère l'implémentation à partir du nom des
+  méthodes : aucune requête SQL n'est écrite à la main pour le CRUD, et la couche reste mince.
+  La méthode <code>findByIdAndInternshipId</code>, présente sur chaque entité fille, est un choix de
+  sécurité : un élément n'est trouvé que s'il appartient au stage indiqué dans l'URL, ce qui empêche
+  de modifier l'étape d'un autre stage en changeant un identifiant.</p>
+</div>
+
+<h3>c) Métier</h3>
+<figure id="f6">
+  <img src="figures/classes-metier.svg" style="width:92%" alt="Classes de la couche métier">
+  <figcaption><b>Figure 6</b> – Couche métier : contrat, implémentations et exceptions</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Le contrat de services (paquetage
+  <code>service</code>) et ses implémentations (<code>service.impl</code>), détaillés pour les étapes
+  et les stages. Les entrées sont des <code>record</code> <code>command</code> immuables ; les erreurs
+  sont deux exceptions métier typées : <code>ResourceNotFoundException</code> (élément introuvable)
+  et <code>BusinessRuleException</code> (règle refusée, par exemple « Cet étudiant possède déjà un
+  stage. »).</p>
+  <p><span class="k">Pourquoi.</span> Une interface par agrégat respecte la ségrégation des
+  interfaces et la responsabilité unique. Les implémentations reçoivent leurs dépôts par
+  constructeur et sont annotées <code>@Transactional</code> : chaque cas d'utilisation est atomique.
+  Les <code>command</code> découplent le métier des formulaires et des DTO : la présentation
+  convertit ses objets en <code>command</code>, le service ne connaît ni HTTP ni Thymeleaf. Les
+  exceptions typées permettent à chaque présentation de les traduire dans son propre format
+  (section 4.4).</p>
+</div>
+
+<h3>d) Présentation SSR</h3>
+<figure id="f7">
+  <img src="figures/classes-ssr.svg" style="width:100%" alt="Classes de la présentation SSR">
+  <figcaption><b>Figure 7</b> – Présentation SSR : contrôleurs, formulaires et éléments transverses</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Les contrôleurs de l'espace enseignant pour le suivi
+  des étapes, les objets formulaire validés (<code>MilestoneForm</code>, <code>ReviewForm</code>) et
+  les éléments communs : <code>SsrExceptionHandler</code> transforme les exceptions métier en pages
+  d'erreur, <code>FlashMessages</code> centralise les messages affichés après redirection. Pour la
+  lisibilité, les paramètres techniques (<code>Principal</code>, <code>BindingResult</code>,
+  <code>RedirectAttributes</code>) sont omis des signatures.</p>
+  <p><span class="k">Pourquoi.</span> Un contrôleur par ressource garde des classes courtes. Les
+  formulaires sont distincts des entités : ils portent la validation de saisie et une méthode
+  <code>toCommand()</code>, ce qui évite d'exposer une entité JPA au <em>binding</em> HTTP. Chaque
+  POST se termine par une redirection (<em>Post/Redirect/Get</em>) : un rafraîchissement de la page
+  ne renvoie jamais le formulaire.</p>
+</div>
+
+<h3>e) Présentation REST</h3>
+<figure id="f8">
+  <img src="figures/classes-api.svg" style="width:94%" alt="Classes de la présentation REST">
+  <figcaption><b>Figure 8</b> – Présentation REST : contrôleur, DTO et gestion des erreurs</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Le contrôleur REST équivalent au contrôleur SSR de
+  la figure 7, ses DTO (<code>record</code> de requête validés par <code>@Valid @RequestBody</code>,
+  et de réponse construits par une fabrique statique <code>from(...)</code>) et
+  <code>ApiExceptionHandler</code>, qui renvoie toutes les erreurs au format standard
+  <code>ProblemDetail</code> (RFC 7807).</p>
+  <p><span class="k">Pourquoi.</span> La comparaison des figures 7 et 8 montre l'intérêt de
+  l'architecture : seuls la forme des entrées et des sorties change (formulaire et HTML d'un côté,
+  JSON de l'autre), les services appelés sont les mêmes. Les <code>record</code> Java sont immuables
+  et concis, et le mappage entité → DTO est explicite, sans bibliothèque supplémentaire. Le champ
+  <code>statusLabel</code> envoie le libellé français du statut, ce qui évite de dupliquer les
+  traductions côté JavaScript.</p>
+</div>
+
+<h3>f) Sécurité</h3>
+<figure id="f9">
+  <img src="figures/classes-securite.svg" style="width:100%" alt="Classes de la sécurité">
+  <figcaption><b>Figure 9</b> – Classes de la sécurité (session et JWT)</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> L'intégration à Spring Security.
+  <code>SecurityConfig</code> construit l'unique <code>SecurityFilterChain</code> : règles d'accès par
+  rôle, connexion par formulaire, CSRF et insertion du <code>JwtAuthenticationFilter</code>.
+  <code>AppUserDetailsService</code> charge un utilisateur et produit un <code>AppUserPrincipal</code>
+  ; <code>JwtTokenService</code> signe et vérifie les jetons ; <code>AuthController</code> expose
+  <code>/api/auth/login</code>, <code>/me</code> et <code>/logout</code>.</p>
+  <p><span class="k">Pourquoi.</span> Le principal porte l'identifiant de la personne
+  (<code>personId</code>) : les contrôleurs filtrent ainsi les données de l'utilisateur connecté sans
+  requête supplémentaire. Le filtre JWT est volontairement inséré <em>dans</em> la chaîne de sécurité
+  (et désactivé comme filtre servlet autonome), après l'avoir corrigé lors de l'intégration
+  (section 5.4). Les requêtes portant un jeton <code>Bearer</code> sont exemptées de CSRF, car le
+  jeton n'est pas envoyé automatiquement par le navigateur ; les requêtes par cookie restent
+  protégées.</p>
+</div>
+
+<h2 id="s33">3.3 Diagramme de déploiement</h2>
+<figure id="f10">
+  <img src="figures/deploiement.svg" style="width:72%" alt="Diagramme de déploiement">
+  <figcaption><b>Figure 10</b> – Diagramme de déploiement (Docker Compose et intégration continue)</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Les nœuds d'exécution. Le navigateur charge les
+  pages SSR ou l'application CSR depuis le conteneur <code>app</code> (image
+  <code>eclipse-temurin:17-jre</code>, utilisateur non root) sur le port 8080. Le conteneur communique
+  en JDBC avec le conteneur <code>db</code> (<code>postgres:16-alpine</code>) sur le réseau interne
+  de Compose ; les données sont conservées dans le volume <code>pgdata</code>. À droite, GitHub
+  Actions compile, teste et construit l'image à chaque push et Pull Request.</p>
+  <p><span class="k">Pourquoi.</span> Deux conteneurs séparent le cycle de vie du code et celui des
+  données : reconstruire l'application ne détruit pas la base. Le port PostgreSQL n'est pas publié
+  sur l'hôte, seul le 8080 l'est. L'application ne démarre qu'une fois la base déclarée saine
+  (<code>healthcheck</code> <code>pg_isready</code>). Les secrets (mots de passe, clé JWT) sont
+  injectés par variables d'environnement et ne figurent pas dans l'image.</p>
+</div>
+
+<h2 id="s34">3.4 Diagrammes de séquence SSR et CSR</h2>
+<p>Les deux diagrammes suivants décrivent <strong>le même scénario</strong>, un enseignant valide
+une étape du stage d'un de ses étudiants, réalisé une fois par l'interface SSR et une fois par
+l'interface CSR. La partie droite des deux diagrammes (services, dépôt) est identique.</p>
+<figure id="f11">
+  <img src="figures/sequence-ssr.svg" style="width:96%" alt="Séquence SSR">
+  <figcaption><b>Figure 11</b> – Scénario SSR : valider une étape (formulaire HTML et Post/Redirect/Get)</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Le formulaire envoie un POST classique contenant le
+  jeton <code>_csrf</code> et le cookie de session. Après les contrôles de sécurité, le contrôleur
+  vérifie que le stage est bien encadré par l'enseignant connecté (<code>findSupervisedBy</code>),
+  puis délègue au service, qui recharge l'étape <em>dans ce stage</em>, appelle
+  <code>validate()</code> sur l'entité et enregistre. Le contrôleur répond par une redirection 302 ;
+  le navigateur recharge alors la page de suivi, entièrement rendue par Thymeleaf.</p>
+  <p><span class="k">Pourquoi.</span> La vérification d'appartenance se fait côté serveur à chaque
+  requête : masquer un bouton ne suffirait pas. Le motif <em>Post/Redirect/Get</em> évite la
+  double soumission, et le message flash survit à la redirection pour informer l'utilisateur. En
+  cas d'erreur de validation, le même chemin affiche la première erreur sans rien enregistrer.</p>
+</div>
+
+<figure id="f12">
+  <img src="figures/sequence-csr.svg" style="width:90%" alt="Séquence CSR">
+  <figcaption><b>Figure 12</b> – Scénario CSR : valider une étape (appel JSON et mise à jour du DOM)</figcaption>
+</figure>
+<div class="comment">
+  <p><span class="k">Ce qu'il représente.</span> Le script intercepte la soumission
+  (<code>preventDefault</code>) et envoie un POST JSON à l'API, authentifié par la session (avec
+  l'en-tête <code>X-CSRF-TOKEN</code> obtenu via <code>/api/auth/me</code>) ou par un jeton JWT. Le
+  contrôleur REST appelle exactement les mêmes services qu'en SSR et renvoie un
+  <code>MilestoneResponse</code> en JSON. Le script recharge ensuite le détail du stage
+  (<code>GET /api/teacher/internships/{id}</code>) et reconstruit seulement la section concernée.</p>
+  <p><span class="k">Pourquoi.</span> Ce scénario montre que l'interface CSR n'est qu'un autre
+  adaptateur du même métier : aucune règle n'est dupliquée en JavaScript, le serveur reste l'unique
+  autorité. Recharger le détail après l'action garantit que l'écran reflète l'état réel enregistré.
+  Les erreurs reviennent sous forme de <code>ProblemDetail</code> et sont affichées près du
+  formulaire.</p>
+</div>
+
+<!-- ============================ 4. REALISATION ============================ -->
+<h1 id="s4"><span class="num">4.</span>Réalisation technique</h1>
+
+<h2 id="s41">4.1 Technologies utilisées</h2>
+<table>
+  <thead><tr><th style="width:9.5em">Domaine</th><th style="width:16em">Technologie</th><th>Usage dans le projet</th></tr></thead>
+  <tbody>
+    <tr><td>Langage, socle</td><td>Java 17, Spring Boot 3.5, Maven (wrapper)</td><td>Application, injection de dépendances, configuration par profils.</td></tr>
+    <tr><td>Web SSR</td><td>Spring MVC, Thymeleaf, extras Spring Security 6</td><td>Pages HTML, fragments de mise en page, affichage selon le rôle.</td></tr>
+    <tr><td>Web CSR</td><td>JavaScript (modules ES), <code>fetch</code>, HTML/CSS</td><td>Application monopage sous <code>/app/</code> avec routeur et vues par rôle.</td></tr>
+    <tr><td>API</td><td>Spring MVC REST, Jackson, <code>ProblemDetail</code></td><td>44 endpoints JSON.</td></tr>
+    <tr><td>Validation</td><td>Jakarta Bean Validation (Hibernate Validator)</td><td>Formulaires SSR et DTO REST.</td></tr>
+    <tr><td>Persistance</td><td>Spring Data JPA, Hibernate, H2, PostgreSQL 16</td><td>H2 en mémoire en développement et en test, PostgreSQL sous Docker.</td></tr>
+    <tr><td>Sécurité</td><td>Spring Security, jjwt 0.12</td><td>Session et formulaire de connexion, JWT, CSRF, BCrypt.</td></tr>
+    <tr><td>Outillage</td><td>Lombok, Spring Boot Actuator</td><td>Réduction du code répétitif ; point de santé <code>/actuator/health</code>.</td></tr>
+    <tr><td>Tests</td><td>JUnit 5, Mockito, MockMvc, Spring Security Test</td><td>Tests unitaires, de tranches (<code>@WebMvcTest</code>, <code>@DataJpaTest</code>) et d'intégration.</td></tr>
+    <tr><td>Livraison</td><td>Docker, Docker Compose, GitHub Actions</td><td>Image multi-étapes, base PostgreSQL, intégration continue.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s42">4.2 Endpoints REST</h2>
+<p>L'API compte <strong>44 endpoints</strong>, préfixés selon le rôle autorisé. Elle suit les
+conventions REST : ressources au pluriel, verbes HTTP pour le CRUD, codes de statut significatifs
+(<code>201 Created</code> avec en-tête <code>Location</code> à la création, <code>204 No Content</code>
+à la suppression). Les transitions d'état qui ne sont pas un simple CRUD sont des sous-ressources
+d'action en POST (<code>/validate</code>, <code>/reject</code>, <code>/complete</code>,
+<code>/cancel</code>). La liste complète figure en annexe A.</p>
+<table>
+  <thead><tr><th style="width:12em">Préfixe</th><th class="c" style="width:4.5em">Nombre</th><th>Ressources</th></tr></thead>
+  <tbody>
+    <tr><td><code>/api/auth</code></td><td class="c">3</td><td>Connexion (émet le JWT), utilisateur courant et jeton CSRF, déconnexion. Seul <code>login</code> est public.</td></tr>
+    <tr><td><code>/api/admin</code></td><td class="c">24</td><td>CRUD des étudiants, enseignants, entreprises et stages ; affectation d'encadrant ; étudiants sans stage ; statistiques.</td></tr>
+    <tr><td><code>/api/teacher</code></td><td class="c">11</td><td>Étudiants encadrés, détail d'un stage, étapes (créer, valider, rejeter, supprimer), réunions, observations.</td></tr>
+    <tr><td><code>/api/student</code></td><td class="c">6</td><td>Son stage, ses déclarations d'avancement et ses livrables.</td></tr>
+  </tbody>
+</table>
+<p>Exemple d'échange pour la validation d'une étape :</p>
+<pre>POST /api/teacher/internships/3/milestones/7/validate      Content-Type: application/json
+{ "feedback": "Bon travail sur la conception." }
+
+200 OK
+{ "id": 7, "title": "Conception", "status": "VALIDATED", "statusLabel": "Validée",
+  "feedback": "Bon travail sur la conception.", "reviewedAt": "2026-12-18T10:42:00", ... }</pre>
+
+<h2 id="s43">4.3 Persistance</h2>
+<p>Les entités sont annotées JPA et les dépôts sont des interfaces Spring Data (figure 5). Les
+choix principaux :</p>
+<ul>
+  <li><strong>Contraintes en base</strong> : unicité des courriels, du numéro d'étudiant, du nom
+      d'entreprise, du nom d'utilisateur, et d'un seul stage par étudiant (clé étrangère
+      <code>unique</code>). Les services vérifient ces règles avant l'écriture afin de renvoyer un
+      message clair plutôt qu'une erreur SQL.</li>
+  <li><strong>Cycle de vie</strong> : les éléments de suivi sont en composition avec le stage
+      (<code>cascade = ALL</code>, <code>orphanRemoval = true</code>) ; supprimer un stage supprime son
+      suivi. À l'inverse, supprimer une entreprise qui accueille un stage ou un enseignant qui encadre
+      des étudiants est refusé par une <code>BusinessRuleException</code>.</li>
+  <li><strong>Chargement</strong> : associations paresseuses (<code>LAZY</code>) ; les vues
+      Thymeleaf parcourent les collections pendant le rendu (<code>open-in-view</code>), tandis que
+      l'API convertit les entités en DTO dans le contrôleur.</li>
+  <li><strong>Profils</strong> : <code>dev</code> (par défaut) utilise H2 en mémoire avec
+      <code>create-drop</code> ; <code>docker</code> utilise PostgreSQL avec <code>update</code>, la
+      connexion étant fournie par variables d'environnement.</li>
+  <li><strong>Données de démonstration</strong> : <code>DemoDataInitializer</code> crée au démarrage,
+      si la base est vide, un administrateur, deux enseignants, cinq étudiants, des entreprises et des
+      stages avec leur suivi, en passant par les services (les règles métier s'appliquent donc aussi
+      au jeu de données).</li>
+</ul>
+
+<h2 id="s44">4.4 Validation et gestion des erreurs</h2>
+<p>La validation est faite à deux niveaux. La <strong>validation de saisie</strong> est déclarative,
+par annotations Bean Validation sur les formulaires SSR et les DTO REST : <code>@NotBlank</code>,
+<code>@Size</code>, <code>@Email</code>, <code>@NotNull</code>, <code>@Pattern</code>,
+<code>@Min</code>/<code>@Max</code> (avancement entre 0 et 100), et <code>@AssertTrue</code> pour les
+contrôles portant sur plusieurs champs, comme une date de fin postérieure à la date de début. La
+<strong>validation métier</strong> est faite dans les services, car elle nécessite la base de
+données : unicité, stage déjà attribué, suppression interdite, appartenance du stage à l'encadrant.</p>
+<p>Les deux présentations traduisent les mêmes exceptions dans leur propre format :</p>
+<table>
+  <thead><tr><th style="width:15em">Situation</th><th style="width:15em">Interface SSR</th><th>API REST (<code>ProblemDetail</code>)</th></tr></thead>
+  <tbody>
+    <tr><td>Saisie invalide</td><td>Formulaire réaffiché ou message flash avec la première erreur</td><td><code>400</code> « Données invalides » et détail des champs (<code>errors</code>)</td></tr>
+    <tr><td>JSON mal formé</td><td>—</td><td><code>400</code> « Corps JSON invalide »</td></tr>
+    <tr><td><code>ResourceNotFoundException</code></td><td>Page <code>error/404</code></td><td><code>404</code> « Ressource introuvable »</td></tr>
+    <tr><td><code>BusinessRuleException</code></td><td>Page <code>error/business</code> avec le message</td><td><code>409</code> « Règle métier refusée »</td></tr>
+    <tr><td>Non authentifié</td><td>Redirection vers <code>/login</code></td><td><code>401</code> (pas de redirection)</td></tr>
+    <tr><td>Rôle insuffisant / CSRF absent</td><td>Page d'accès refusé</td><td><code>403</code></td></tr>
+  </tbody>
+</table>
+<p>Un même accès interdit est donc signalé selon le client : une page lisible pour l'utilisateur
+du navigateur, un code HTTP exploitable pour un programme. Côté CSR, <code>api.js</code> lit le champ
+<code>detail</code> du <code>ProblemDetail</code> et l'affiche près du formulaire.</p>
+
+<!-- ============================ 5. COLLABORATION ============================ -->
+<h1 id="s5"><span class="num">5.</span>Collaboration et intégration</h1>
+
+<h2 id="s51">5.1 Organisation GitHub</h2>
+<p>Le code est hébergé dans un dépôt GitHub unique. Les règles d'équipe sont écrites dans
+<code>CONTRIBUTING.md</code> et rappelées par un modèle de Pull Request
+(<code>.github/pull_request_template.md</code>) : <code>main</code> est toujours stable et n'évolue
+que par Pull Request ; les messages de commit suivent la convention <em>Conventional Commits</em>
+(<code>feat(ssr): …</code>, <code>test(api): …</code>, <code>fix(security): …</code>) ; avant d'ouvrir
+une PR, on se rebase sur <code>origin/main</code> et on lance <code>./mvnw test</code>. Le workflow
+GitHub Actions (<code>.github/workflows/ci.yml</code>) exécute <code>./mvnw -B verify</code> puis
+<code>docker build</code> à chaque push et chaque PR vers <code>main</code>.</p>
+
+<h2 id="s52">5.2 Branches et Pull Requests</h2>
+<p>Le premier commit (<code>chore: bootstrap project with shared domain model and service
+contracts</code>) a posé le <strong>contrat partagé</strong> : entités, interfaces de service,
+<code>command</code> et exceptions. Chaque membre a ensuite travaillé sur sa branche
+<code>feature/…</code>.</p>
+<table>
+  <thead><tr><th class="c" style="width:3em">PR</th><th style="width:15em">Branche</th><th style="width:6.5em">Fusion</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td class="c">#1</td><td><code>feature/ssr-web</code></td><td>06/12/2026</td><td>Interface SSR complète (3 espaces, formulaires, erreurs) et tests MockMvc.</td></tr>
+    <tr><td class="c">#2</td><td><code>feature/persistence-docker</code></td><td>07/12/2026</td><td>Dépôts, implémentations des services, données de démonstration, Docker, CI.</td></tr>
+    <tr><td class="c">#3</td><td><code>feature/rest-api-csr</code></td><td>18/12/2026</td><td>DTO, 44 endpoints REST, gestion des erreurs JSON, application CSR, tests.</td></tr>
+    <tr><td class="c">#4</td><td><code>feature/ui-redesign</code></td><td>18/12/2026</td><td>Refonte visuelle commune SSR/CSR (navigation, tableau de bord, suivi en frise).</td></tr>
+    <tr><td class="c">#5</td><td><code>feature/securite-session-jwt</code></td><td>18/12/2026</td><td>Authentification JWT (en-tête et cookie) en plus de la session.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s53">5.3 Répartition du travail</h2>
+<table>
+  <thead><tr><th style="width:7em">Membre</th><th style="width:14em">Périmètre</th><th>Paquetages et fichiers</th><th class="c" style="width:5.5em">Commits*</th></tr></thead>
+  <tbody>
+    <tr><td>Étudiant 1</td><td>Interface SSR, contrat initial, refonte de l'interface, intégration</td><td><code>web.ssr</code>, <code>templates/</code>, <code>static/css</code>, <code>SecurityConfig</code></td><td class="c">10</td></tr>
+    <tr><td>Étudiant 2</td><td>API REST et application CSR</td><td><code>web.api</code>, <code>static/app/</code></td><td class="c">11</td></tr>
+    <tr><td>Étudiant 3</td><td>Persistance, services, Docker, CI, sécurité JWT</td><td><code>repository</code>, <code>service.impl</code>, <code>config</code>, <code>Dockerfile</code>, <code>docker-compose.yml</code>, <code>security</code> (JWT)</td><td class="c">2</td></tr>
+  </tbody>
+</table>
+<p class="tcap">* Commits hors fusion sur <code>main</code>. Le nombre de commits reflète des habitudes
+différentes (commits fins ou regroupés), pas le volume de travail : les deux commits de l'étudiant 3
+couvrent toute la persistance, les services, Docker et la sécurité JWT.</p>
+
+<h2 id="s54">5.4 Résolution des conflits et intégration</h2>
+<p><strong>Conflits Git.</strong> Le dépôt ne présente aucun conflit à résoudre manuellement : les
+cinq fusions se sont faites sans conflit. Ce n'est pas un hasard mais l'effet de deux décisions
+prises au départ : le contrat partagé a été fixé dans le premier commit, et chaque membre possédait
+des paquetages distincts (figure 3). Les seuls fichiers communs (<code>pom.xml</code>,
+<code>application.yml</code>) étaient modifiés par une seule personne à la fois, et la procédure de
+conflit prévue (<code>rebase</code>, tests, <code>push --force-with-lease</code>) n'a pas eu à servir.</p>
+<p><strong>Problèmes d'intégration.</strong> Deux défauts sont apparus non pas dans Git, mais au
+moment d'assembler des parties qui fonctionnaient séparément :</p>
+<ol>
+  <li><strong>Application CSR introuvable sous <code>/app/</code></strong> : après la fusion de la
+      PR #3, l'URL <code>/app/</code> renvoyait 404, car Spring Boot ne sert <code>index.html</code>
+      automatiquement qu'à la racine. Correctif : une configuration MVC (<code>CsrClientConfig</code>)
+      qui fait suivre <code>/app/</code> vers la page de l'application, avec un test
+      (<code>CsrClientRoutingTest</code>).</li>
+  <li><strong>Jeton JWT refusé (401)</strong> : après la PR #5, un appel avec un jeton valide était
+      rejeté. Le filtre JWT, déclaré comme <code>@Component</code>, était enregistré automatiquement
+      comme filtre servlet <em>en dehors</em> de la chaîne Spring Security, et l'authentification
+      qu'il établissait était perdue. Correctif : insertion explicite du filtre dans la chaîne
+      (<code>addFilterBefore</code>), désactivation de son enregistrement servlet autonome, exemption
+      CSRF limitée aux requêtes <code>Bearer</code>, et six tests (<code>JwtAuthenticationTest</code>)
+      qui échouaient avant le correctif et passent après.</li>
+</ol>
+<div class="callout">
+  <p><strong>Écart à nos règles.</strong> Ces deux correctifs ont été poussés directement sur
+  <code>main</code>, alors que <code>CONTRIBUTING.md</code> l'interdit. Ils étaient courts, testés et
+  urgents pour la démonstration, mais ils auraient dû passer par une branche <code>fix/…</code> et
+  une Pull Request relue. La protection de branche de GitHub (« Require a pull request before
+  merging ») rendrait cette règle obligatoire plutôt que conventionnelle.</p>
+</div>
+
+<!-- ============================ 6. TESTS & DEPLOIEMENT ============================ -->
+<h1 id="s6" class="flow"><span class="num">6.</span>Tests et déploiement</h1>
+
+<h2 id="s61">6.1 Stratégie de tests</h2>
+<p>La stratégie suit la pyramide de tests : beaucoup de tests rapides et ciblés par couche,
+quelques tests d'intégration de bout en bout. Chaque couche est testée avec l'outil adapté :</p>
+<table>
+  <thead><tr><th style="width:12.5em">Classe de test</th><th style="width:9em">Type</th><th>Ce qui est vérifié</th><th class="c" style="width:3.8em">Tests</th></tr></thead>
+  <tbody>
+    <tr><td><code>ServiceBusinessRulesTest</code></td><td>Unitaire (Mockito)</td><td>Règles métier : doublons, suppressions interdites, stage déjà attribué, dates incohérentes, encadrant non autorisé, avancement hors bornes, URL de livrable invalide.</td><td class="c">13</td></tr>
+    <tr><td><code>PersistenceRepositoryTest</code></td><td><code>@DataJpaTest</code></td><td>Requêtes dérivées, appartenance d'un élément à son stage, suppression en cascade.</td><td class="c">3</td></tr>
+    <tr><td><code>AdminPagesTest</code>, <code>TeacherPagesTest</code>, <code>StudentPagesTest</code></td><td><code>@WebMvcTest</code></td><td>Pages SSR : rendu, validation des formulaires, redirections, messages flash, cloisonnement par rôle.</td><td class="c">36</td></tr>
+    <tr><td><code>ApiControllersTest</code></td><td><code>@WebMvcTest</code></td><td>Endpoints REST : codes HTTP, JSON produit, erreurs <code>ProblemDetail</code>.</td><td class="c">10</td></tr>
+    <tr><td><code>SecurityAccessTest</code></td><td><code>@WebMvcTest</code> + sécurité</td><td>Accès anonyme, restrictions par rôle, CSRF obligatoire, redirection par rôle, déconnexion.</td><td class="c">9</td></tr>
+    <tr><td><code>JwtAuthenticationTest</code></td><td><code>@WebMvcTest</code> + sécurité</td><td>Jeton par en-tête et par cookie, jeton falsifié ou absent (401), mauvais rôle (403), CSRF selon le mode.</td><td class="c">6</td></tr>
+    <tr><td><code>CsrClientRoutingTest</code></td><td><code>@WebMvcTest</code></td><td>Service de l'application CSR sous <code>/app/</code>.</td><td class="c">2</td></tr>
+    <tr><td><code>StudentSsrIntegrationTest</code></td><td><code>@SpringBootTest</code></td><td>Parcours complet d'un étudiant à travers toutes les couches, avec la vraie base H2.</td><td class="c">1</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s62">6.2 Résultats</h2>
+<p>Exécution de <code>./mvnw test</code> sur la version finale de <code>main</code> (Java 17) :</p>
+<pre>Tests run: 80, Failures: 0, Errors: 0, Skipped: 0          (durée totale ≈ 59 s)</pre>
+<p>Les 80 tests passent, localement et dans l'intégration continue, qui bloque une PR si un test
+échoue. Les tests de non-régression ajoutés lors de l'intégration (section 5.4) ont été vérifiés
+dans les deux sens : 4 des 6 tests JWT échouaient sur le code d'origine et passent avec le
+correctif. Des tests manuels ont complété la suite, avec les comptes de démonstration des trois
+rôles, dans les deux interfaces et sur l'application lancée par Docker Compose.</p>
+
+<h2 id="s63">6.3 Configuration Docker</h2>
+<p>Le <code>Dockerfile</code> est <strong>multi-étapes</strong> : une première image
+<code>eclipse-temurin:17-jdk</code> télécharge les dépendances (couche mise en cache tant que le
+<code>pom.xml</code> ne change pas) et construit le JAR ; l'image finale, basée sur
+<code>eclipse-temurin:17-jre</code>, ne contient que le JRE et <code>app.jar</code>, et s'exécute
+sous un utilisateur non root (<code>uid 10001</code>).</p>
+<pre>FROM eclipse-temurin:17-jdk AS build
+WORKDIR /workspace
+COPY mvnw .
+COPY .mvn .mvn
+COPY pom.xml .
+RUN chmod +x mvnw &amp;&amp; ./mvnw -B dependency:go-offline
+COPY src src
+RUN ./mvnw -B -DskipTests package
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+RUN useradd --create-home --uid 10001 appuser
+COPY --from=build /workspace/target/*.jar /app/app.jar
+USER appuser
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]</pre>
+<p>Le fichier <code>docker-compose.yml</code> déclare deux services : <code>db</code>
+(<code>postgres:16-alpine</code>, volume <code>pgdata</code>, contrôle de santé
+<code>pg_isready</code>) et <code>app</code> (construit depuis le <code>Dockerfile</code>, démarré
+après que <code>db</code> est sain, profil <code>docker</code>, redémarrage
+<code>unless-stopped</code>). Toute la configuration sensible passe par des variables
+d'environnement lues dans un fichier <code>.env</code>, dont un modèle est fourni
+(<code>.env.example</code> : identifiants PostgreSQL, mots de passe initiaux des comptes, clé
+et durée de validité du JWT, cookie sécurisé).</p>
+
+<h2 id="s64">6.4 Procédure d'installation</h2>
+<h3>Avec Docker (recommandé)</h3>
+<pre>git clone https://github.com/YoUssefDh1/gestion-stages.git
+cd gestion-stages
+cp .env.example .env          # puis remplacer APP_JWT_SECRET par une valeur aléatoire
+docker compose up -d --build
+# SSR : http://localhost:8080/        CSR : http://localhost:8080/app/</pre>
+<h3>Sans Docker (développement)</h3>
+<pre>./mvnw spring-boot:run        # Windows : mvnw.cmd spring-boot:run   (profil dev, base H2 en mémoire)
+./mvnw test                   # exécuter les tests</pre>
+<p>Seul un JDK 17 est nécessaire : le wrapper Maven télécharge Maven, et le profil <code>dev</code>
+n'exige aucune base installée. Au premier démarrage, les données de démonstration sont créées ; on
+se connecte avec <code>admin@iit.tn</code> / <code>admin123</code> ; les comptes enseignants
+(par exemple <code>sami.benali@iit.tn</code>) et étudiants (par exemple
+<code>amira.trabelsi@iit.tn</code>) utilisent le mot de passe <code>changeme</code>.</p>
+
+<!-- ============================ CONCLUSION ============================ -->
+<h1 id="s7">Conclusion</h1>
+<p>Ce mini-projet a abouti à une application de suivi des stages complète pour ses trois acteurs,
+disponible sous deux formes d'interface, SSR avec Thymeleaf et CSR avec JavaScript et une API REST,
+qui reposent sur un cœur métier unique. L'architecture en couches, le contrat de services défini dès
+le départ et le partage du code par paquetage ont permis à trois personnes de développer en
+parallèle et de fusionner sans conflit. L'application est couverte par 80 tests automatisés,
+vérifiée par l'intégration continue, et démarre en une commande avec Docker Compose.</p>
+<p>Le projet nous a surtout appris que les difficultés réelles se trouvent à
+l'<strong>intégration</strong> : les deux défauts rencontrés venaient de l'assemblage de parties qui
+fonctionnaient isolément. Nous en retenons de tester les chemins de bout en bout et de rendre nos
+règles de collaboration techniquement obligatoires (protection de la branche <code>main</code>).</p>
+<p><strong>Perspectives.</strong> Plusieurs évolutions sont possibles : la gestion des migrations
+de schéma avec Flyway à la place de <code>ddl-auto: update</code> en production ; le dépôt de
+fichiers pour les livrables, aujourd'hui de simples liens ; des notifications par courriel aux
+échéances des étapes ; une documentation interactive de l'API (OpenAPI) ; des tests de bout en bout
+dans un vrai navigateur ; et une interface adaptée au mobile.</p>
+
+<!-- ============================ ANNEXES ============================ -->
+<section class="annex">
+<h1 id="sA">Annexe A – Liste complète des endpoints REST</h1>
+<table class="endpoints">
+  <thead><tr><th>Verbe</th><th>Chemin</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td>POST</td><td>/api/auth/login</td><td>public</td></tr>
+    <tr><td>GET</td><td>/api/auth/me</td><td>authentifié</td></tr>
+    <tr><td>POST</td><td>/api/auth/logout</td><td>authentifié</td></tr>
+    <tr><td>GET</td><td>/api/admin/statistics</td><td>ADMIN</td></tr>
+    <tr><td>GET POST</td><td>/api/admin/students</td><td>ADMIN</td></tr>
+    <tr><td>GET</td><td>/api/admin/students/without-internship</td><td>ADMIN</td></tr>
+    <tr><td>GET PUT DEL</td><td>/api/admin/students/{id}</td><td>ADMIN</td></tr>
+    <tr><td>PUT DEL</td><td>/api/admin/students/{id}/supervisor</td><td>ADMIN</td></tr>
+    <tr><td>GET POST</td><td>/api/admin/teachers</td><td>ADMIN</td></tr>
+    <tr><td>GET PUT DEL</td><td>/api/admin/teachers/{id}</td><td>ADMIN</td></tr>
+    <tr><td>GET POST</td><td>/api/admin/companies</td><td>ADMIN</td></tr>
+    <tr><td>GET PUT DEL</td><td>/api/admin/companies/{id}</td><td>ADMIN</td></tr>
+    <tr><td>GET POST</td><td>/api/admin/internships</td><td>ADMIN</td></tr>
+    <tr><td>GET PUT DEL</td><td>/api/admin/internships/{id}</td><td>ADMIN</td></tr>
+    <tr><td>GET</td><td>/api/teacher/students</td><td>TEACHER</td></tr>
+    <tr><td>GET</td><td>/api/teacher/internships/{id}</td><td>TEACHER</td></tr>
+    <tr><td>POST</td><td>/api/teacher/internships/{internshipId}/milestones</td><td>TEACHER</td></tr>
+    <tr><td>POST</td><td>/api/teacher/internships/{internshipId}/milestones/{milestoneId}/validate</td><td>TEACHER</td></tr>
+    <tr><td>POST</td><td>/api/teacher/internships/{internshipId}/milestones/{milestoneId}/reject</td><td>TEACHER</td></tr>
+    <tr><td>DEL</td><td>/api/teacher/internships/{internshipId}/milestones/{milestoneId}</td><td>TEACHER</td></tr>
+    <tr><td>POST</td><td>/api/teacher/internships/{internshipId}/meetings</td><td>TEACHER</td></tr>
+    <tr><td>POST</td><td>/api/teacher/internships/{internshipId}/meetings/{meetingId}/complete</td><td>TEACHER</td></tr>
+    <tr><td>POST</td><td>/api/teacher/internships/{internshipId}/meetings/{meetingId}/cancel</td><td>TEACHER</td></tr>
+    <tr><td>POST</td><td>/api/teacher/internships/{internshipId}/observations</td><td>TEACHER</td></tr>
+    <tr><td>DEL</td><td>/api/teacher/internships/{internshipId}/observations/{observationId}</td><td>TEACHER</td></tr>
+    <tr><td>GET</td><td>/api/student/internship</td><td>STUDENT</td></tr>
+    <tr><td>GET POST</td><td>/api/student/progress-reports</td><td>STUDENT</td></tr>
+    <tr><td>GET POST</td><td>/api/student/deliverables</td><td>STUDENT</td></tr>
+    <tr><td>DEL</td><td>/api/student/deliverables/{id}</td><td>STUDENT</td></tr>
+  </tbody>
+</table>
+<p class="tcap">Plusieurs verbes sur une même ligne désignent des endpoints distincts (DEL = DELETE) ; au total, 44 endpoints.</p>
+
+</section>
+
+</body>
+</html>

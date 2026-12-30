@@ -1,0 +1,56 @@
+@startuml classes-persistance
+!include _style.puml
+hide empty members
+left to right direction
+
+interface "JpaRepository<T, Long>" as Jpa <<Spring Data>> {
+  + findById(id) : Optional<T>
+  + findAll() : List<T>
+  + save(entity) : T
+  + delete(entity)
+}
+
+interface InternshipRepository {
+  + findByStudentId(studentId) : Optional<Internship>
+  + findByStudentSupervisorId(teacherId) : List<Internship>
+  + existsByStudentId(studentId) : boolean
+  + existsByCompanyId(companyId) : boolean
+  + countByStatus(status) : long
+  + countByCompanyName() : List<CompanyInternshipCount>
+}
+interface StudentRepository {
+  + existsByEmailIgnoreCase(email) : boolean
+  + existsByStudentNumber(number) : boolean
+  + findBySupervisorIdOrderByLastNameAsc(id) : List<Student>
+  + findStudentsWithoutInternship() : List<Student>
+  + countBySupervisorIsNull() : long
+}
+interface MilestoneRepository {
+  + findByIdAndInternshipId(id, internshipId) : Optional<Milestone>
+  + findByInternshipIdOrderByDueDateAsc(id) : List<Milestone>
+}
+interface AppUserRepository {
+  + findByUsernameIgnoreCase(username) : Optional<AppUser>
+  + existsByUsernameIgnoreCase(username) : boolean
+}
+interface "TeacherRepository\nCompanyRepository" as Others1 {
+  + existsBy…IgnoreCase(…) : boolean
+  + findAllByOrderBy…() : List<…>
+}
+interface "MeetingRepository\nObservationRepository\nProgressReportRepository\nDeliverableRepository" as Children {
+  + findByIdAndInternshipId(id, internshipId) : Optional<…>
+  + findByInternshipIdOrderBy…Desc(id) : List<…>
+}
+interface CompanyInternshipCount <<projection>> {
+  + getCompanyName() : String
+  + getInternshipCount() : Long
+}
+
+Jpa <|-- InternshipRepository
+Jpa <|-- StudentRepository
+Jpa <|-- MilestoneRepository
+Jpa <|-- AppUserRepository
+Jpa <|-- Others1
+Jpa <|-- Children
+InternshipRepository ..> CompanyInternshipCount
+@enduml

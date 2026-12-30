@@ -1,0 +1,47 @@
+' Shared look for every diagram of the report (sober, print friendly).
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam dpi 110
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #3A2A31
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #5C1530
+skinparam NoteBackgroundColor #FBF4EC
+skinparam NoteBorderColor #C9A27A
+skinparam NoteFontSize 11
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #5C1530
+skinparam ClassHeaderBackgroundColor #F6E7EC
+skinparam ClassAttributeFontSize 11
+skinparam ClassStereotypeFontColor #7A1D3D
+skinparam stereotypeCBackgroundColor #F6E7EC
+skinparam stereotypeIBackgroundColor #E8EEF6
+skinparam stereotypeEBackgroundColor #EAF3EC
+skinparam PackageBorderColor #7A1D3D
+skinparam PackageBackgroundColor #FCF9FA
+skinparam PackageFontColor #3A0D1F
+skinparam ComponentBorderColor #5C1530
+skinparam ComponentBackgroundColor #FFFFFF
+skinparam NodeBorderColor #5C1530
+skinparam NodeBackgroundColor #FCF9FA
+skinparam DatabaseBorderColor #5C1530
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam ArtifactBorderColor #7A1D3D
+skinparam ArtifactBackgroundColor #FFFFFF
+skinparam ActorBorderColor #5C1530
+skinparam ActorBackgroundColor #F6E7EC
+skinparam UsecaseBorderColor #5C1530
+skinparam UsecaseBackgroundColor #FFFFFF
+skinparam RectangleBorderColor #7A1D3D
+skinparam SequenceLifeLineBorderColor #9B8790
+skinparam SequenceParticipantBorderColor #5C1530
+skinparam SequenceParticipantBackgroundColor #F6E7EC
+skinparam SequenceBoxBorderColor #C9B3BC
+skinparam SequenceGroupBorderColor #9B8790
+skinparam SequenceGroupHeaderFontColor #5C1530
+skinparam SequenceDividerBackgroundColor #F6E7EC
+hide circle
+skinparam ClassAttributeFontStyle plain
+skinparam ClassFontStyle bold

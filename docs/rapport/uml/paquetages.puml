@@ -1,0 +1,196 @@
+@startuml paquetages
+!include _style.puml
+skinparam packageStyle folder
+skinparam nodesep 10
+skinparam ranksep 12
+skinparam defaultFontSize 10
+skinparam NoteFontSize 10
+set separator none
+top to bottom direction
+
+package "tn.iit.gestionstages" {
+  note as ROOT_CONTENT
+    GestionStagesApplication
+  end note
+
+  package "web" as WEB {
+    note as WEB_CONTENT
+      CsrClientConfig
+    end note
+
+    package "ssr" as SSR {
+      package "admin · teacher · student" as SSR1 {
+        note as SSR1_CONTENT
+          <b>Admin</b>
+          AdminCompanyController
+          AdminDashboardController
+          AdminInternshipController
+          AdminStudentController
+          AdminTeacherController
+          <b>Teacher</b>
+          TeacherDashboardController
+          TeacherInternshipController
+          TeacherMeetingController
+          TeacherMilestoneController
+          TeacherObservationController
+          TeacherRoutes
+          <b>Student</b>
+          StudentDeliverableController
+          StudentProgressController
+          StudentRoutes
+          StudentSpaceController
+        end note
+      }
+      package "form · common" as SSR2 {
+        note as SSR2_CONTENT
+          <b>Forms</b>
+          AssignSupervisorForm
+          CompanyForm
+          DeliverableForm
+          InternshipForm
+          MeetingForm
+          MeetingReportForm
+          MilestoneForm
+          ObservationForm
+          ProgressReportForm
+          ReviewForm
+          StudentForm
+          TeacherForm
+          <b>Common</b>
+          FlashMessages
+          HomeController
+          NavigationModelAdvice
+          SsrExceptionHandler
+        end note
+      }
+    }
+
+    package "api" as API {
+      package "admin · teacher · student" as API1 {
+        note as API1_CONTENT
+          <b>Admin</b>
+          AdminCompanyApiController
+          AdminInternshipApiController
+          AdminStatisticsController
+          AdminStudentApiController
+          AdminTeacherApiController
+          <b>Teacher</b>
+          TeacherInternshipApiController
+          TeacherMeetingApiController
+          TeacherMilestoneApiController
+          TeacherObservationApiController
+          TeacherStudentController
+          <b>Student</b>
+          StudentDeliverableApiController
+          StudentInternshipApiController
+          StudentProgressReportController
+        end note
+      }
+      package "dto · advice · common" as API2 {
+        note as API2_CONTENT
+          <b>DTO records</b>
+          AssignSupervisorRequest · AuthMeResponse · LoginRequest
+          CompanyRequest · CompanyResponse · CompanySummaryResponse
+          DeliverableRequest · DeliverableResponse
+          InternshipCreateRequest · InternshipDetailResponse
+          InternshipStatisticsResponse · InternshipSummaryResponse
+          InternshipUpdateRequest
+          MeetingReportRequest · MeetingRequest · MeetingResponse
+          MilestoneRequest · MilestoneResponse
+          ObservationRequest · ObservationResponse
+          PersonSummary · ReviewRequest
+          ProgressReportRequest · ProgressReportResponse
+          StudentRequest · StudentResponse · SupervisedStudentResponse
+          TeacherRequest · TeacherResponse
+          <b>Advice and common</b>
+          ApiExceptionHandler · AuthController
+        end note
+      }
+    }
+  }
+
+  package "security" as SEC {
+    note as SEC_CONTENT
+      AppUserDetailsService
+      AppUserPrincipal
+      JwtAuthenticationFilter
+      JwtTokenService
+      SecurityConfig
+    end note
+  }
+
+  package "service" as SVC {
+    package "command" as CMD {
+      note as CMD_CONTENT
+        CompanyCommand · DeliverableCommand · InternshipCommand
+        MeetingCommand · MilestoneCommand · ObservationCommand
+        ProgressReportCommand · StudentCommand · TeacherCommand
+      end note
+    }
+    package "impl" as IMPL {
+      note as IMPL_CONTENT
+        AccountProvisioner · CompanyServiceImpl
+        DeliverableServiceImpl · InternshipServiceImpl
+        MeetingServiceImpl · MilestoneServiceImpl
+        ObservationServiceImpl · ProgressReportServiceImpl
+        StatisticsServiceImpl · StudentServiceImpl · TeacherServiceImpl
+      end note
+    }
+    note as SVC_CONTENT
+      CompanyService · DeliverableService · InternshipService
+      InternshipStatistics · MeetingService · MilestoneService
+      ObservationService · ProgressReportService · StatisticsService
+      StudentService · TeacherService
+    end note
+  }
+
+  package "config" as CFG {
+    note as CFG_CONTENT
+      DemoDataInitializer
+    end note
+  }
+
+  package "repository" as REPO {
+    note as REPO_CONTENT
+      AppUserRepository · CompanyRepository · DeliverableRepository
+      InternshipRepository · MeetingRepository · MilestoneRepository
+      ObservationRepository · ProgressReportRepository
+      StudentRepository · TeacherRepository
+    end note
+  }
+
+  package "exception" as EXC {
+    note as EXC_CONTENT
+      BusinessRuleException
+      ResourceNotFoundException
+    end note
+  }
+
+  package "domain" as DOM {
+    note as DOM_CONTENT
+      Person · Student · Teacher · AppUser · Company
+      Internship · Deliverable · Meeting · Milestone
+      Observation · ProgressReport
+      Role · InternshipStatus · MeetingStatus
+      MilestoneStatus · ObservationType
+    end note
+  }
+}
+
+SSR1 -[hidden]down- SSR2
+API1 -[hidden]down- API2
+CMD -[hidden]right- IMPL
+WEB -[hidden]down- SVC
+SVC -[hidden]down- DOM
+SSR ..> SVC
+API ..> SVC
+SSR ..> SEC
+API ..> SEC
+SEC ..> REPO
+IMPL ..> REPO
+SVC ..> EXC
+SVC ..> DOM
+REPO ..> DOM
+CFG ..> SVC
+
+@enduml

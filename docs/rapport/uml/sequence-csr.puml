@@ -1,0 +1,43 @@
+@startuml sequence-csr
+!include _style.puml
+autonumber "<b>0."
+skinparam maxMessageSize 150
+hide footbox
+
+actor "Enseignant" as T
+participant "Application CSR\n(internship.js)" as JS
+participant "Security\nFilterChain\n(+ JWT)" as F
+participant "TeacherMilestone\nApiController" as C
+participant "Internship\nService" as IS
+participant "Milestone\nServiceImpl" as MS
+participant "Milestone\nRepository" as R
+
+T -> JS : clique « Valider »
+JS -> JS : preventDefault()
+JS -> F : POST /api/teacher/internships/{id}\n/milestones/{mid}/validate\n{"feedback": "…"}\nX-CSRF-TOKEN (session)\nou Bearer JWT
+activate F
+F -> F : authentification,\nCSRF, rôle TEACHER
+F -> C : validate(id, mid,\n@Valid @RequestBody\nReviewRequest)
+activate C
+C -> IS : findSupervisedBy(id, teacherId)
+IS --> C : Internship
+C -> MS : validate(id, mid, feedback)
+activate MS
+MS -> R : findByIdAndInternshipId\n(mid, id)
+R --> MS : Milestone
+MS -> MS : milestone.validate\n(feedback)
+MS -> R : save(milestone)
+MS --> C : Milestone (commit)
+deactivate MS
+C --> JS : 200 OK\nMilestoneResponse (JSON)
+deactivate C
+deactivate F
+JS -> F : GET /api/teacher\n/internships/{id}
+F --> JS : 200 OK\nInternshipDetailResponse
+JS -> JS : reconstruit la\nsection dans le DOM
+JS --> T : mise à jour\nsans rechargement
+note over JS, C
+  Erreur : ApiExceptionHandler renvoie un ProblemDetail
+  (400, 404, 409) affiché par api.js près du formulaire.
+end note
+@enduml

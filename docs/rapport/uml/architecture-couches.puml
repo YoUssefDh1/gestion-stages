@@ -1,0 +1,42 @@
+@startuml architecture-couches
+!include _style.puml
+skinparam componentStyle rectangle
+
+actor "Utilisateur" as U
+
+package "Navigateur" {
+  [Pages HTML\n(rendues par le serveur)] as Html
+  [Application JavaScript /app/\n(modules ES, fetch)] as Spa
+}
+
+package "Application Spring Boot" {
+  package "Présentation" {
+    [web.ssr\n@Controller + Thymeleaf] as Ssr
+    [web.api\n@RestController + DTO] as Api
+  }
+  [security\nSpring Security (session, JWT)] as Sec
+  package "Métier" {
+    interface "Interfaces service" as Contract
+    [service.impl\n@Service @Transactional] as Impl
+  }
+  package "Persistance" {
+    [repository\nSpring Data JPA] as Repo
+  }
+  [domain\nEntités JPA] as Dom
+}
+
+database "H2 (dev)\nPostgreSQL (Docker)" as Db
+
+U --> Html
+U --> Spa
+Html --> Sec : HTTP\nformulaires
+Spa --> Sec : HTTP\nJSON
+Sec --> Ssr
+Sec --> Api
+Ssr --> Contract
+Api --> Contract
+Impl ..|> Contract
+Impl --> Repo
+Repo --> Dom
+Repo --> Db : JDBC
+@enduml

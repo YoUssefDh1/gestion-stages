@@ -1,0 +1,63 @@
+@startuml classes-securite
+!include _style.puml
+hide empty members
+set separator none
+
+package "Spring Security" <<Frame>> {
+  interface UserDetails
+  interface UserDetailsService
+  abstract class OncePerRequestFilter
+  interface SecurityFilterChain
+}
+
+package "security" {
+  class SecurityConfig <<@Configuration>> {
+    + securityFilterChain(http, jwtFilter) : SecurityFilterChain
+    + passwordEncoder() : PasswordEncoder
+    + authenticationManager(config) : AuthenticationManager
+    - authenticationEntryPoint() : AuthenticationEntryPoint
+  }
+  class AppUserPrincipal <<record>> {
+    userId : Long
+    username : String
+    role : Role
+    personId : Long
+    displayName : String
+  }
+  class AppUserDetailsService <<@Service>> {
+    + loadUserByUsername(username) : UserDetails
+  }
+  class JwtTokenService <<@Service>> {
+    - signingKey : SecretKey
+    - expirationMinutes : long
+    + createToken(principal) : String
+    + parseToken(token) : Claims
+    + createCookie(token) : ResponseCookie
+  }
+  class JwtAuthenticationFilter <<@Component>> {
+    + {static} carriesBearerToken(request) : boolean
+    # doFilterInternal(request, response, chain)
+  }
+}
+
+package "web.api.common" {
+  class AuthController <<@RestController>> {
+    + me(principal, csrf) : AuthMeResponse
+    + login(LoginRequest, csrf) : ResponseEntity<AuthMeResponse>
+    + logout() : ResponseEntity<Void>
+  }
+}
+
+interface AppUserRepository <<repository>>
+
+AppUserPrincipal ..|> UserDetails
+AppUserDetailsService ..|> UserDetailsService
+JwtAuthenticationFilter --|> OncePerRequestFilter
+SecurityConfig ..> SecurityFilterChain : construit
+SecurityConfig --> JwtAuthenticationFilter : insère dans la chaîne
+JwtAuthenticationFilter --> JwtTokenService
+AppUserDetailsService --> AppUserRepository
+AppUserDetailsService ..> AppUserPrincipal : crée
+AuthController --> JwtTokenService
+JwtAuthenticationFilter ..> AppUserPrincipal : restaure
+@enduml

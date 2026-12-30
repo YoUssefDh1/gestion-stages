@@ -1,0 +1,46 @@
+@startuml sequence-ssr
+!include _style.puml
+autonumber "<b>0."
+skinparam maxMessageSize 150
+hide footbox
+
+actor "Enseignant" as T
+participant "Navigateur" as B
+participant "Security\nFilterChain" as F
+participant "TeacherMilestone\nController" as C
+participant "Internship\nService" as IS
+participant "Milestone\nServiceImpl" as MS
+participant "Milestone\nRepository" as R
+participant "Thymeleaf" as V
+
+T -> B : clique « Valider »
+B -> F : POST /teacher/internships/{id}\n/milestones/{mid}/validate\nfeedback + _csrf\ncookie JSESSIONID
+activate F
+F -> F : session, jeton CSRF,\nrôle TEACHER
+F -> C : validate(id, mid,\n@Valid ReviewForm)
+activate C
+C -> IS : findSupervisedBy(id, teacherId)
+IS --> C : Internship\n(sinon 404)
+alt formulaire valide
+  C -> MS : validate(id, mid, feedback)
+  activate MS
+  MS -> R : findByIdAndInternshipId\n(mid, id)
+  R --> MS : Milestone
+  MS -> MS : milestone.validate\n(feedback)
+  MS -> R : save(milestone)
+  MS --> C : Milestone (commit)
+  deactivate MS
+  C -> C : flash « Étape validée. »
+else erreurs de validation
+  C -> C : flash = première erreur
+end
+C --> B : 302 redirect:\n/teacher/internships/{id}
+deactivate C
+deactivate F
+== Post/Redirect/Get ==
+B -> F : GET /teacher/internships/{id}
+F -> C : TeacherInternshipController\n.followUp(id)
+C -> V : rendu « teacher/internship »
+V --> B : page HTML complète
+B --> T : page rechargée,\nétape « Validée »
+@enduml

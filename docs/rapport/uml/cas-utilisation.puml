@@ -1,0 +1,44 @@
+@startuml cas-utilisation
+!include _style.puml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Administrateur" as Admin
+actor "Enseignant\nencadrant" as Teacher
+actor "Étudiant\nstagiaire" as Student
+
+rectangle "Gestion des stages et du suivi des étudiants" {
+  usecase "S'authentifier\n(session ou JWT)" as UC0
+  usecase "Gérer les étudiants" as UC1
+  usecase "Gérer les enseignants" as UC2
+  usecase "Gérer les entreprises" as UC3
+  usecase "Créer / modifier un stage" as UC4
+  usecase "Affecter un encadrant" as UC5
+  usecase "Consulter les statistiques" as UC6
+  usecase "Consulter ses étudiants encadrés" as UC7
+  usecase "Définir, valider ou rejeter\nles étapes" as UC8
+  usecase "Planifier et clôturer\nles réunions de suivi" as UC9
+  usecase "Rédiger observations\net recommandations" as UC10
+  usecase "Consulter son stage\net les retours" as UC11
+  usecase "Déclarer son avancement" as UC12
+  usecase "Déposer un livrable" as UC13
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Teacher --> UC7
+Teacher --> UC8
+Teacher --> UC9
+Teacher --> UC10
+Student --> UC11
+Student --> UC12
+Student --> UC13
+
+UC1 ..> UC0 : <<include>>
+UC7 ..> UC0 : <<include>>
+UC11 ..> UC0 : <<include>>
+@enduml

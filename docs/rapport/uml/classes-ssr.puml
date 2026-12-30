@@ -1,0 +1,61 @@
+@startuml classes-ssr
+!include _style.puml
+hide empty members
+set separator none
+
+package "web.ssr.teacher" {
+  class TeacherMilestoneController <<@Controller>> {
+    + create(internshipId, MilestoneForm) : String
+    + validate(internshipId, milestoneId, ReviewForm) : String
+    + reject(internshipId, milestoneId, ReviewForm) : String
+    + delete(internshipId, milestoneId) : String
+  }
+  class TeacherInternshipController <<@Controller>> {
+    + followUp(id, model) : String
+  }
+}
+
+package "web.ssr.form" {
+  class MilestoneForm {
+    {field} - title : String  «@NotBlank @Size»
+    {field} - description : String  «@Size»
+    {field} - dueDate : LocalDate
+    + toCommand() : MilestoneCommand
+  }
+  class ReviewForm {
+    {field} - feedback : String  «@Size»
+  }
+}
+
+package "web.ssr.common" {
+  class SsrExceptionHandler <<@ControllerAdvice>> {
+    + notFound(ResourceNotFoundException) : ModelAndView
+    + businessRule(BusinessRuleException) : ModelAndView
+  }
+  class FlashMessages {
+    + success(redirect, message)
+    + error(redirect, message)
+  }
+}
+
+package "service" {
+  interface MilestoneService
+  interface InternshipService
+}
+
+package "templates" {
+  class "teacher/internship.html" as Tpl <<vue Thymeleaf>>
+}
+
+TeacherMilestoneController ..> MilestoneForm
+TeacherMilestoneController ..> ReviewForm
+TeacherMilestoneController ..> FlashMessages
+TeacherMilestoneController --> MilestoneService
+TeacherMilestoneController --> InternshipService
+TeacherInternshipController --> InternshipService
+TeacherInternshipController ..> Tpl : rend
+MilestoneForm -[hidden]down- SsrExceptionHandler
+ReviewForm -[hidden]down- MilestoneService
+MilestoneService -[hidden]right- Tpl
+
+@enduml

@@ -1,0 +1,55 @@
+@startuml classes-api
+!include _style.puml
+hide empty members
+set separator none
+
+package "web.api.teacher" {
+  class TeacherMilestoneApiController <<@RestController>> {
+    + create(internshipId, MilestoneRequest) : ResponseEntity<MilestoneResponse>
+    + validate(internshipId, milestoneId, ReviewRequest) : MilestoneResponse
+    + reject(internshipId, milestoneId, ReviewRequest) : MilestoneResponse
+    + delete(internshipId, milestoneId) : ResponseEntity<Void>
+  }
+}
+
+package "web.api.dto" {
+  class MilestoneRequest <<record>> {
+    {field} title : String  «@NotBlank @Size»
+    {field} description : String  «@Size»
+    {field} dueDate : LocalDate
+    + toCommand() : MilestoneCommand
+  }
+  class ReviewRequest <<record>> {
+    {field} feedback : String  «@Size»
+  }
+  class MilestoneResponse <<record>> {
+    {field} id, title, description
+    {field} dueDate, status, statusLabel
+    {field} feedback, reviewedAt
+    + {static} from(Milestone) : MilestoneResponse
+  }
+}
+
+package "web.api.advice" {
+  class ApiExceptionHandler <<@RestControllerAdvice>> {
+    + notFound(ResourceNotFoundException) : ProblemDetail
+    + businessRule(BusinessRuleException) : ProblemDetail
+    + validation(MethodArgumentNotValidException) : ProblemDetail
+    + unreadable(HttpMessageNotReadableException) : ProblemDetail
+  }
+}
+
+package "service" {
+  interface MilestoneService
+  interface InternshipService
+}
+
+TeacherMilestoneApiController ..> MilestoneRequest
+TeacherMilestoneApiController ..> ReviewRequest
+TeacherMilestoneApiController ..> MilestoneResponse
+TeacherMilestoneApiController --> MilestoneService
+TeacherMilestoneApiController --> InternshipService
+MilestoneRequest -[hidden]down- ApiExceptionHandler
+MilestoneResponse -[hidden]down- MilestoneService
+
+@enduml

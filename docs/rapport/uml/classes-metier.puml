@@ -1,0 +1,70 @@
+@startuml classes-metier
+!include _style.puml
+hide empty members
+set separator none
+
+package "service.impl" {
+  class MilestoneServiceImpl <<@Service @Transactional>> {
+    - milestoneRepository : MilestoneRepository
+    - internshipRepository : InternshipRepository
+    - requireChild(internshipId, milestoneId) : Milestone
+  }
+  class InternshipServiceImpl <<@Service @Transactional>> {
+    - internshipRepository : InternshipRepository
+    - studentRepository : StudentRepository
+    - companyRepository : CompanyRepository
+  }
+}
+
+package "service" {
+  interface MilestoneService {
+    + findByInternship(internshipId) : List<Milestone>
+    + create(internshipId, MilestoneCommand) : Milestone
+    + validate(internshipId, milestoneId, feedback) : Milestone
+    + reject(internshipId, milestoneId, feedback) : Milestone
+    + delete(internshipId, milestoneId)
+  }
+  interface InternshipService {
+    + findAll() : List<Internship>
+    + findById(id) : Internship
+    + findByStudent(studentId) : Optional<Internship>
+    + findSupervisedBy(internshipId, teacherId) : Internship
+    + create(InternshipCommand) : Internship
+    + update(id, InternshipCommand) : Internship
+    + delete(id)
+  }
+  class MilestoneCommand <<record>> {
+    title : String
+    description : String
+    dueDate : LocalDate
+  }
+  class InternshipCommand <<record>> {
+    title, description : String
+    startDate, endDate : LocalDate
+    status : InternshipStatus
+    studentId, companyId : Long
+  }
+}
+
+package "exception" {
+  class BusinessRuleException <<RuntimeException>>
+  class ResourceNotFoundException <<RuntimeException>>
+}
+
+MilestoneServiceImpl ..|> MilestoneService
+InternshipServiceImpl ..|> InternshipService
+MilestoneService ..> MilestoneCommand
+InternshipService ..> InternshipCommand
+MilestoneServiceImpl ..> ResourceNotFoundException : lève
+InternshipServiceImpl ..> BusinessRuleException : lève
+MilestoneCommand -[hidden]down- ResourceNotFoundException
+InternshipCommand -[hidden]down- BusinessRuleException
+
+note as N
+  Même schéma pour les 8 autres services :
+  Student, Teacher, Company, Meeting,
+  Observation, ProgressReport, Deliverable,
+  Statistics (interface + …ServiceImpl).
+end note
+N -[hidden]down- MilestoneServiceImpl
+@enduml

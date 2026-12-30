@@ -1,0 +1,228 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="960px" height="730px" viewBox="0 0 960 730">
+<ns0:style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#1F1A1C}.root{fill:#fff;stroke:#7A1D3D;stroke-width:1.2}.pkg{fill:#FCF9FA;stroke:#7A1D3D;stroke-width:.8}.sub{fill:#fff;stroke:#9B8790;stroke-width:.7}.head{fill:#F6E7EC;stroke:#7A1D3D;stroke-width:.7}.rootname{font-size:13px;font-weight:700;fill:#3A0D1F}.pkgname{font-size:10px;font-weight:700;fill:#3A0D1F}.subname{font-size:9px;font-weight:700;fill:#5C1530}.name{font-size:9.4px}.edge{fill:none;stroke:#3A2A31;stroke-width:1.4;stroke-dasharray:5,3}.edgehead{fill:#3A2A31}</ns0:style>
+<ns0:defs><ns0:marker id="dependencyArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><ns0:path class="edgehead" d="M0,0 L8,4 L0,8 Z" /></ns0:marker></ns0:defs>
+<ns0:rect class="root" x="5" y="5" width="950" height="720" rx="6" />
+<ns0:rect class="pkg" x="20" y="38" width="250" height="620" rx="3" />
+<ns0:rect class="head" x="20" y="38" width="250" height="20" rx="3" />
+<ns0:text class="pkgname" x="26.0" y="52.0" style="font-size:10px;">web</ns0:text>
+<ns0:text class="subname" x="176.0" y="52.0" style="font-size:8.5px;">CsrClientConfig</ns0:text>
+<ns0:rect class="pkg" x="28" y="62" width="234" height="212" rx="3" />
+<ns0:rect class="head" x="28" y="62" width="234" height="20" rx="3" />
+<ns0:text class="pkgname" x="34.0" y="76.0" style="font-size:10px;">ssr</ns0:text>
+<ns0:rect class="sub" x="34" y="84" width="110" height="184" rx="3" />
+<ns0:rect class="head" x="34" y="84" width="110" height="20" rx="3" />
+<ns0:text class="subname" x="40.0" y="98.0" style="font-size:9px;" textLength="98" lengthAdjust="spacingAndGlyphs">admin ? teacher ? student</ns0:text>
+<ns0:rect class="sub" x="150" y="84" width="106" height="184" rx="3" />
+<ns0:rect class="head" x="150" y="84" width="106" height="20" rx="3" />
+<ns0:text class="subname" x="156.0" y="98.0" style="font-size:9px;">form ? common</ns0:text>
+<ns0:text class="name" x="38.0" y="117.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">AdminCompanyController</ns0:text>
+<ns0:text class="name" x="38.0" y="127.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">AdminDashboardController</ns0:text>
+<ns0:text class="name" x="38.0" y="137.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">AdminInternshipController</ns0:text>
+<ns0:text class="name" x="38.0" y="147.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">AdminStudentController</ns0:text>
+<ns0:text class="name" x="38.0" y="157.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">AdminTeacherController</ns0:text>
+<ns0:text class="name" x="38.0" y="167.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">TeacherDashboardController</ns0:text>
+<ns0:text class="name" x="38.0" y="177.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">TeacherInternshipController</ns0:text>
+<ns0:text class="name" x="38.0" y="187.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">TeacherMeetingController</ns0:text>
+<ns0:text class="name" x="38.0" y="197.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">TeacherMilestoneController</ns0:text>
+<ns0:text class="name" x="38.0" y="207.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">TeacherObservationController</ns0:text>
+<ns0:text class="name" x="38.0" y="217.0" style="font-size:8.3px;">TeacherRoutes</ns0:text>
+<ns0:text class="name" x="38.0" y="227.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">StudentDeliverableController</ns0:text>
+<ns0:text class="name" x="38.0" y="237.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">StudentProgressController</ns0:text>
+<ns0:text class="name" x="38.0" y="247.0" style="font-size:8.3px;">StudentRoutes</ns0:text>
+<ns0:text class="name" x="38.0" y="257.0" style="font-size:8.3px;" textLength="98.0" lengthAdjust="spacingAndGlyphs">StudentSpaceController</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:text class="name" x="154.0" y="117.0" style="font-size:8.2px;">AssignSupervisorForm</ns0:text>
+<ns0:text class="name" x="154.0" y="126.4" style="font-size:8.2px;">CompanyForm</ns0:text>
+<ns0:text class="name" x="154.0" y="135.8" style="font-size:8.2px;">DeliverableForm</ns0:text>
+<ns0:text class="name" x="154.0" y="145.2" style="font-size:8.2px;">InternshipForm</ns0:text>
+<ns0:text class="name" x="154.0" y="154.6" style="font-size:8.2px;">MeetingForm</ns0:text>
+<ns0:text class="name" x="154.0" y="164.0" style="font-size:8.2px;">MeetingReportForm</ns0:text>
+<ns0:text class="name" x="154.0" y="173.4" style="font-size:8.2px;">MilestoneForm</ns0:text>
+<ns0:text class="name" x="154.0" y="182.8" style="font-size:8.2px;">ObservationForm</ns0:text>
+<ns0:text class="name" x="154.0" y="192.2" style="font-size:8.2px;">ProgressReportForm</ns0:text>
+<ns0:text class="name" x="154.0" y="201.6" style="font-size:8.2px;">ReviewForm</ns0:text>
+<ns0:text class="name" x="154.0" y="211.0" style="font-size:8.2px;">StudentForm</ns0:text>
+<ns0:text class="name" x="154.0" y="220.4" style="font-size:8.2px;">TeacherForm</ns0:text>
+<ns0:text class="name" x="154.0" y="229.8" style="font-size:8.2px;">FlashMessages</ns0:text>
+<ns0:text class="name" x="154.0" y="239.2" style="font-size:8.2px;">HomeController</ns0:text>
+<ns0:text class="name" x="154.0" y="248.6" style="font-size:8.2px;">NavigationModelAdvice</ns0:text>
+<ns0:text class="name" x="154.0" y="258.0" style="font-size:8.2px;">SsrExceptionHandler</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="pkg" x="28" y="284" width="234" height="366" rx="3" />
+<ns0:rect class="head" x="28" y="284" width="234" height="20" rx="3" />
+<ns0:text class="pkgname" x="34.0" y="298.0" style="font-size:10px;">api</ns0:text>
+<ns0:rect class="sub" x="34" y="306" width="222" height="148" rx="3" />
+<ns0:rect class="head" x="34" y="306" width="222" height="20" rx="3" />
+<ns0:text class="subname" x="40.0" y="320.0" style="font-size:9px;">admin ? teacher ? student</ns0:text>
+<ns0:text class="name" x="40.0" y="339.0" style="font-size:9.0px;">AdminCompanyApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="348.2" style="font-size:9.0px;">AdminInternshipApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="357.4" style="font-size:9.0px;">AdminStatisticsController</ns0:text>
+<ns0:text class="name" x="40.0" y="366.6" style="font-size:9.0px;">AdminStudentApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="375.8" style="font-size:9.0px;">AdminTeacherApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="385.0" style="font-size:9.0px;">TeacherInternshipApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="394.2" style="font-size:9.0px;">TeacherMeetingApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="403.4" style="font-size:9.0px;">TeacherMilestoneApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="412.6" style="font-size:9.0px;">TeacherObservationApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="421.8" style="font-size:9.0px;">TeacherStudentController</ns0:text>
+<ns0:text class="name" x="40.0" y="431.0" style="font-size:9.0px;">StudentDeliverableApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="440.2" style="font-size:9.0px;">StudentInternshipApiController</ns0:text>
+<ns0:text class="name" x="40.0" y="449.4" style="font-size:9.0px;">StudentProgressReportController</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="sub" x="34" y="460" width="222" height="182" rx="3" />
+<ns0:rect class="head" x="34" y="460" width="222" height="20" rx="3" />
+<ns0:text class="subname" x="40.0" y="474.0" style="font-size:9px;">dto ? advice ? common</ns0:text>
+<ns0:text class="name" x="40.0" y="495.0" style="font-size:8.2px;" textLength="101.0" lengthAdjust="spacingAndGlyphs">AssignSupervisorRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="504.3" style="font-size:8.2px;">AuthMeResponse</ns0:text>
+<ns0:text class="name" x="40.0" y="513.6" style="font-size:8.2px;">LoginRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="522.9" style="font-size:8.2px;">CompanyRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="532.2" style="font-size:8.2px;">CompanyResponse</ns0:text>
+<ns0:text class="name" x="40.0" y="541.5" style="font-size:8.2px;">CompanySummaryResponse</ns0:text>
+<ns0:text class="name" x="40.0" y="550.8" style="font-size:8.2px;">DeliverableRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="560.1" style="font-size:8.2px;">DeliverableResponse</ns0:text>
+<ns0:text class="name" x="40.0" y="569.4" style="font-size:8.2px;" textLength="101.0" lengthAdjust="spacingAndGlyphs">InternshipCreateRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="578.7" style="font-size:8.2px;" textLength="101.0" lengthAdjust="spacingAndGlyphs">InternshipDetailResponse</ns0:text>
+<ns0:text class="name" x="40.0" y="588.0" style="font-size:8.2px;" textLength="101.0" lengthAdjust="spacingAndGlyphs">InternshipStatisticsResponse</ns0:text>
+<ns0:text class="name" x="40.0" y="597.3" style="font-size:8.2px;" textLength="101.0" lengthAdjust="spacingAndGlyphs">InternshipSummaryResponse</ns0:text>
+<ns0:text class="name" x="40.0" y="606.6" style="font-size:8.2px;" textLength="101.0" lengthAdjust="spacingAndGlyphs">InternshipUpdateRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="615.9" style="font-size:8.2px;">MeetingReportRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="625.2" style="font-size:8.2px;">MeetingRequest</ns0:text>
+<ns0:text class="name" x="40.0" y="634.5" style="font-size:8.2px;">MeetingResponse</ns0:text>
+<ns0:text class="name" x="145.0" y="495.0" style="font-size:8.2px;">MilestoneRequest</ns0:text>
+<ns0:text class="name" x="145.0" y="504.3" style="font-size:8.2px;">MilestoneResponse</ns0:text>
+<ns0:text class="name" x="145.0" y="513.6" style="font-size:8.2px;">ObservationRequest</ns0:text>
+<ns0:text class="name" x="145.0" y="522.9" style="font-size:8.2px;">ObservationResponse</ns0:text>
+<ns0:text class="name" x="145.0" y="532.2" style="font-size:8.2px;">PersonSummary</ns0:text>
+<ns0:text class="name" x="145.0" y="541.5" style="font-size:8.2px;">ReviewRequest</ns0:text>
+<ns0:text class="name" x="145.0" y="550.8" style="font-size:8.2px;">ProgressReportRequest</ns0:text>
+<ns0:text class="name" x="145.0" y="560.1" style="font-size:8.2px;">ProgressReportResponse</ns0:text>
+<ns0:text class="name" x="145.0" y="569.4" style="font-size:8.2px;">StudentRequest</ns0:text>
+<ns0:text class="name" x="145.0" y="578.7" style="font-size:8.2px;">StudentResponse</ns0:text>
+<ns0:text class="name" x="145.0" y="588.0" style="font-size:8.2px;" textLength="101.0" lengthAdjust="spacingAndGlyphs">SupervisedStudentResponse</ns0:text>
+<ns0:text class="name" x="145.0" y="597.3" style="font-size:8.2px;">TeacherRequest</ns0:text>
+<ns0:text class="name" x="145.0" y="606.6" style="font-size:8.2px;">TeacherResponse</ns0:text>
+<ns0:text class="name" x="145.0" y="615.9" style="font-size:8.2px;">ApiExceptionHandler</ns0:text>
+<ns0:text class="name" x="145.0" y="625.2" style="font-size:8.2px;">AuthController</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="pkg" x="370" y="38" width="280" height="104" rx="3" />
+<ns0:rect class="head" x="370" y="38" width="280" height="20" rx="3" />
+<ns0:text class="pkgname" x="376.0" y="52.0" style="font-size:10px;">security</ns0:text>
+<ns0:text class="name" x="380.0" y="72.0" style="font-size:9.3px;">AppUserDetailsService</ns0:text>
+<ns0:text class="name" x="380.0" y="85.0" style="font-size:9.3px;">AppUserPrincipal</ns0:text>
+<ns0:text class="name" x="380.0" y="98.0" style="font-size:9.3px;">JwtAuthenticationFilter</ns0:text>
+<ns0:text class="name" x="380.0" y="111.0" style="font-size:9.3px;">JwtTokenService</ns0:text>
+<ns0:text class="name" x="380.0" y="124.0" style="font-size:9.3px;">SecurityConfig</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="pkg" x="370" y="155" width="280" height="405" rx="3" />
+<ns0:rect class="head" x="370" y="155" width="280" height="20" rx="3" />
+<ns0:text class="pkgname" x="376.0" y="169.0" style="font-size:10px;">service</ns0:text>
+<ns0:rect class="sub" x="378" y="178" width="264" height="128" rx="3" />
+<ns0:rect class="head" x="378" y="178" width="264" height="20" rx="3" />
+<ns0:text class="subname" x="384.0" y="192.0" style="font-size:9px;">service interfaces</ns0:text>
+<ns0:text class="name" x="384.0" y="212.0" style="font-size:9.2px;">CompanyService</ns0:text>
+<ns0:text class="name" x="384.0" y="221.0" style="font-size:9.2px;">DeliverableService</ns0:text>
+<ns0:text class="name" x="384.0" y="230.0" style="font-size:9.2px;">InternshipService</ns0:text>
+<ns0:text class="name" x="384.0" y="239.0" style="font-size:9.2px;">InternshipStatistics</ns0:text>
+<ns0:text class="name" x="384.0" y="248.0" style="font-size:9.2px;">MeetingService</ns0:text>
+<ns0:text class="name" x="384.0" y="257.0" style="font-size:9.2px;">MilestoneService</ns0:text>
+<ns0:text class="name" x="384.0" y="266.0" style="font-size:9.2px;">ObservationService</ns0:text>
+<ns0:text class="name" x="384.0" y="275.0" style="font-size:9.2px;">ProgressReportService</ns0:text>
+<ns0:text class="name" x="384.0" y="284.0" style="font-size:9.2px;">StatisticsService</ns0:text>
+<ns0:text class="name" x="384.0" y="293.0" style="font-size:9.2px;">StudentService</ns0:text>
+<ns0:text class="name" x="384.0" y="302.0" style="font-size:9.2px;">TeacherService</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="sub" x="378" y="312" width="264" height="101" rx="3" />
+<ns0:rect class="head" x="378" y="312" width="264" height="20" rx="3" />
+<ns0:text class="subname" x="384.0" y="326.0" style="font-size:9px;">command</ns0:text>
+<ns0:text class="name" x="384.0" y="337.0" style="font-size:9.2px;">CompanyCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="346.0" style="font-size:9.2px;">DeliverableCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="355.0" style="font-size:9.2px;">InternshipCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="364.0" style="font-size:9.2px;">MeetingCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="373.0" style="font-size:9.2px;">MilestoneCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="382.0" style="font-size:9.2px;">ObservationCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="391.0" style="font-size:9.2px;">ProgressReportCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="400.0" style="font-size:9.2px;">StudentCommand</ns0:text>
+<ns0:text class="name" x="384.0" y="409.0" style="font-size:9.2px;">TeacherCommand</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="sub" x="378" y="419" width="264" height="132" rx="3" />
+<ns0:rect class="head" x="378" y="419" width="264" height="20" rx="3" />
+<ns0:text class="subname" x="384.0" y="433.0" style="font-size:9px;">impl</ns0:text>
+<ns0:text class="name" x="384.0" y="453.0" style="font-size:9.2px;">AccountProvisioner</ns0:text>
+<ns0:text class="name" x="384.0" y="462.5" style="font-size:9.2px;">CompanyServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="472.0" style="font-size:9.2px;">DeliverableServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="481.5" style="font-size:9.2px;">InternshipServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="491.0" style="font-size:9.2px;">MeetingServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="500.5" style="font-size:9.2px;">MilestoneServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="510.0" style="font-size:9.2px;">ObservationServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="519.5" style="font-size:9.2px;">ProgressReportServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="529.0" style="font-size:9.2px;">StatisticsServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="538.5" style="font-size:9.2px;">StudentServiceImpl</ns0:text>
+<ns0:text class="name" x="384.0" y="548.0" style="font-size:9.2px;">TeacherServiceImpl</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="pkg" x="370" y="578" width="280" height="80" rx="3" />
+<ns0:rect class="head" x="370" y="578" width="280" height="20" rx="3" />
+<ns0:text class="pkgname" x="376.0" y="592.0" style="font-size:10px;">config</ns0:text>
+<ns0:text class="name" x="380.0" y="612.0" style="font-size:9.3px;">DemoDataInitializer</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="pkg" x="705" y="38" width="235" height="150" rx="3" />
+<ns0:rect class="head" x="705" y="38" width="235" height="20" rx="3" />
+<ns0:text class="pkgname" x="711.0" y="52.0" style="font-size:10px;">repository</ns0:text>
+<ns0:text class="name" x="715.0" y="72.0" style="font-size:9.2px;">AppUserRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="83.5" style="font-size:9.2px;">CompanyRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="95.0" style="font-size:9.2px;">DeliverableRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="106.5" style="font-size:9.2px;">InternshipRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="118.0" style="font-size:9.2px;">MeetingRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="129.5" style="font-size:9.2px;">MilestoneRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="141.0" style="font-size:9.2px;">ObservationRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="152.5" style="font-size:9.2px;">ProgressReportRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="164.0" style="font-size:9.2px;">StudentRepository</ns0:text>
+<ns0:text class="name" x="715.0" y="175.5" style="font-size:9.2px;">TeacherRepository</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="pkg" x="705" y="205" width="235" height="260" rx="3" />
+<ns0:rect class="head" x="705" y="205" width="235" height="20" rx="3" />
+<ns0:text class="pkgname" x="711.0" y="219.0" style="font-size:10px;">domain</ns0:text>
+<ns0:text class="name" x="715.0" y="240.0" style="font-size:10px;">Person</ns0:text>
+<ns0:text class="name" x="715.0" y="253.1" style="font-size:10px;">Student</ns0:text>
+<ns0:text class="name" x="715.0" y="266.2" style="font-size:10px;">Teacher</ns0:text>
+<ns0:text class="name" x="715.0" y="279.3" style="font-size:10px;">AppUser</ns0:text>
+<ns0:text class="name" x="715.0" y="292.4" style="font-size:10px;">Company</ns0:text>
+<ns0:text class="name" x="715.0" y="305.5" style="font-size:10px;">Internship</ns0:text>
+<ns0:text class="name" x="715.0" y="318.6" style="font-size:10px;">Deliverable</ns0:text>
+<ns0:text class="name" x="715.0" y="331.7" style="font-size:10px;">Meeting</ns0:text>
+<ns0:text class="name" x="715.0" y="344.8" style="font-size:10px;">Milestone</ns0:text>
+<ns0:text class="name" x="715.0" y="357.9" style="font-size:10px;">Observation</ns0:text>
+<ns0:text class="name" x="715.0" y="371.0" style="font-size:10px;">ProgressReport</ns0:text>
+<ns0:text class="name" x="715.0" y="384.1" style="font-size:10px;">Role</ns0:text>
+<ns0:text class="name" x="715.0" y="397.2" style="font-size:10px;">InternshipStatus</ns0:text>
+<ns0:text class="name" x="715.0" y="410.3" style="font-size:10px;">MeetingStatus</ns0:text>
+<ns0:text class="name" x="715.0" y="423.4" style="font-size:10px;">MilestoneStatus</ns0:text>
+<ns0:text class="name" x="715.0" y="436.5" style="font-size:10px;">ObservationType</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:rect class="pkg" x="705" y="482" width="235" height="108" rx="3" />
+<ns0:rect class="head" x="705" y="482" width="235" height="20" rx="3" />
+<ns0:text class="pkgname" x="711.0" y="496.0" style="font-size:10px;">exception</ns0:text>
+<ns0:text class="name" x="715.0" y="516.0" style="font-size:9.4px;">BusinessRuleException</ns0:text>
+<ns0:text class="name" x="715.0" y="529.0" style="font-size:9.4px;">ResourceNotFoundException</ns0:text>
+<ns0:text class="rootname" x="18.0" y="25.0" style="">tn.iit.gestionstages</ns0:text>
+<ns0:text class="subname" x="746.0" y="25.0" style="font-size:9px;">GestionStagesApplication</ns0:text>
+<ns0:path class="edge" d="M262 110 C300 110 332 78 370 78" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M262 230 C300 230 332 256 370 256" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M262 338 C300 338 330 103 370 103" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M262 558 C300 558 330 478 370 478" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M650 90 L705 90" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M642 484 C680 484 677 145 705 145" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M650 344 C672 344 685 330 705 330" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M822 188 L822 205" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M650 530 L705 530" marker-end="url(#dependencyArrow)" />
+<ns0:path class="edge" d="M510 578 L510 560" marker-end="url(#dependencyArrow)" />
+</ns0:svg>

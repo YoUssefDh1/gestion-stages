@@ -1,0 +1,135 @@
+@startuml classes-domaine
+!include _style.puml
+skinparam linetype ortho
+hide empty members
+
+abstract class Person <<MappedSuperclass>> {
+  - id : Long
+  - firstName : String
+  - lastName : String
+  - email : String {unique}
+  + getFullName() : String
+}
+
+class Student <<Entity>> {
+  - studentNumber : String {unique}
+  - program : String
+  + hasSupervisor() : boolean
+  + hasInternship() : boolean
+}
+
+class Teacher <<Entity>> {
+  - department : String
+}
+
+class AppUser <<Entity>> {
+  - username : String {unique}
+  - passwordHash : String
+  - role : Role
+  - enabled : boolean
+  + getPersonId() : Long
+  + getDisplayName() : String
+}
+
+class Company <<Entity>> {
+  - name : String {unique}
+  - sector : String
+  - city : String
+  - contactName : String
+  - contactEmail : String
+}
+
+class Internship <<Entity>> {
+  - title : String
+  - description : String
+  - startDate : LocalDate
+  - endDate : LocalDate
+  - status : InternshipStatus
+  + getSupervisor() : Teacher
+  + isSupervisedBy(teacherId) : boolean
+  + getValidatedProgress() : int
+  + getLatestDeclaredProgress() : int
+}
+
+class Milestone <<Entity>> {
+  - title : String
+  - dueDate : LocalDate
+  - status : MilestoneStatus
+  - feedback : String
+  + validate(feedback)
+  + reject(feedback)
+}
+
+class Meeting <<Entity>> {
+  - scheduledAt : LocalDateTime
+  - location : String
+  - agenda : String
+  - summary : String
+  - status : MeetingStatus
+  + complete(summary)
+  + cancel()
+}
+
+class Observation <<Entity>> {
+  - type : ObservationType
+  - content : String
+  - createdAt : LocalDateTime
+}
+
+class ProgressReport <<Entity>> {
+  - content : String
+  - declaredProgress : int
+  - createdAt : LocalDateTime
+}
+
+class Deliverable <<Entity>> {
+  - title : String
+  - url : String
+  - submittedAt : LocalDateTime
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+enum InternshipStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+enum MilestoneStatus {
+  PENDING
+  VALIDATED
+  REJECTED
+}
+enum MeetingStatus {
+  PLANNED
+  DONE
+  CANCELLED
+}
+enum ObservationType {
+  OBSERVATION
+  RECOMMENDATION
+}
+
+Person <|-- Student
+Person <|-- Teacher
+Teacher "0..1 encadrant" -- "*" Student
+Student "1" -- "0..1" Internship
+Company "1" -- "*" Internship
+AppUser "0..1" -- "0..1" Teacher
+AppUser "0..1" -- "0..1" Student
+Internship "1" *-- "*" Milestone
+Internship "1" *-- "*" Meeting
+Internship "1" *-- "*" Observation
+Internship "1" *-- "*" ProgressReport
+Internship "1" *-- "*" Deliverable
+
+AppUser ..> Role
+Internship ..> InternshipStatus
+Milestone ..> MilestoneStatus
+Meeting ..> MeetingStatus
+Observation ..> ObservationType
+@enduml

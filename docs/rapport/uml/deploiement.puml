@@ -1,0 +1,32 @@
+@startuml deploiement
+!include _style.puml
+
+node "Poste client" as Client {
+  node "Navigateur web" as Browser {
+    artifact "Pages HTML (SSR)" as HtmlPages
+    artifact "Application CSR\n/app/ (modules JS)" as SpaArt
+  }
+}
+
+node "Hôte Docker  (docker compose)" as Host {
+  node "Conteneur app\n«eclipse-temurin:17-jre»\nutilisateur non root (uid 10001)" as AppC {
+    artifact "app.jar\n(Spring Boot, Tomcat intégré)" as Jar
+  }
+  node "Conteneur db\n«postgres:16-alpine»" as DbC {
+    database "Base « stages »" as Pg
+  }
+  storage "Volume pgdata" as Vol
+}
+
+node "GitHub" as Gh {
+  artifact "Dépôt gestion-stages" as Repo
+  node "GitHub Actions (CI)" as Ci {
+    artifact "mvnw verify\n+ docker build" as CiJob
+  }
+}
+
+Browser --> AppC : HTTP :8080\n(HTML, JSON, cookies)
+AppC --> DbC : JDBC :5432\n(réseau interne compose)
+DbC --> Vol : données persistantes
+Repo --> Ci : push / pull request
+@enduml
